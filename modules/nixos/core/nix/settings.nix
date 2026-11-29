@@ -45,16 +45,16 @@ in {
   };
 
   nix = let
-    flakes = removeAttrs (import "${self}/.tack") (
+    flakeInputs = removeAttrs (import "${self}/.tack") (
       # remove unknown inputs tack bring to
-      ["" "__functor"]
+      ["__functor" "_meta" "_patched"]
       # remove non-flake inputs
       ++ [
         "my-secrets"
       ]
     );
-    nix-path = mapAttrsToList (n: _: "${n}=flake:${n}") flakes;
-    registry = mapAttrs (_: flake: {inherit flake;}) flakes;
+    nix-path = mapAttrsToList (n: _: "${n}=flake:${n}") flakeInputs;
+    registry = mapAttrs (_: flake: {inherit flake;}) flakeInputs;
   in {
     # disable channel because i use flake's input as source
     # also make flake registry and nix path match flake input

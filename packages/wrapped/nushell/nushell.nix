@@ -59,18 +59,6 @@
         }
       '';
 
-    broot =
-      # nu
-      ''
-        source ${
-          pkgs.runCommand "br.nu" {} ''
-            # broot >= 1.51 exports `main` instead of `br`.
-            # Rename back to `br` to keep `source` working.
-            ${getExe pkgs.broot} --print-shell-function nushell | sed 's/export def --env main/export def --env br/' > $out
-          ''
-        }
-      '';
-
     env = {
       STARSHIP_CONFIG = starshipConfig;
     };
@@ -81,7 +69,7 @@
       ))
       + "\n";
   in
-    pkgs.writeText "nu-env-config" (envAttrs + completions + zoxide + broot);
+    pkgs.writeText "nu-env-config" (envAttrs + completions + zoxide);
 
   runtimeEnv = let
     inherit
