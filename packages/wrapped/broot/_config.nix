@@ -33,8 +33,9 @@ in {
         "/tmp"
         "/usr"
         "/var"
+        "~/Projects"
       ]
-      ++ ["/backups" "/media"]
+      ++ ["/backups" "/media"] # only have server host
     ) (_: {
       list = "never";
       sum = "never";

@@ -1,14 +1,19 @@
-{pkgs, ...}: {
+_: {
   programs.kdeconnect = {
     enable = true;
-    package = pkgs.valent; # kde-connect, but built with gtk
   };
 
   custom = {
     wayland.windowManager.niri.extraWindow-rule = [
       {
         match = [
-          {_props.app-id._raw = ''r#"^valent$"#'';}
+          {_props.app-id._raw = ''r#"^org.kde.kdeconnect.\w{3}$"#'';}
+        ];
+        default-column-width._children = [
+          {proportion = 0.450000;}
+        ];
+        default-window-height._children = [
+          {proportion = 0.450000;}
         ];
         open-floating = true;
       }
@@ -16,10 +21,12 @@
 
     fileSystem = {
       persist.home.directories = [
-        ".config/valent"
+        ".config/kdeconnect"
       ];
       cache.home.directories = [
-        ".cache/valent"
+        ".cache/kdeconnect.app"
+        ".cache/kdeconnect.daemon"
+        ".cache/kdeconnect.sms"
       ];
     };
   };
