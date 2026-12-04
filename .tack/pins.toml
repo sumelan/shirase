@@ -70,8 +70,5 @@ url = "gh:duxlabs-dev/dux-plugin-registry"
 [inputs.monstar]
 url = "gh:rockorager/monstar"
 
-[inputs.x-plymouth]
-url = "gh:x-tech-laboratories/X-Plymouth"
-
 [inputs.hylki]
 url = "gh:clementpoiret/hylki-flake"

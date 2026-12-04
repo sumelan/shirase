@@ -105,6 +105,7 @@ in {
                 mode = "0700";
               }
 
+              "Books"
               "Documents"
               "Music"
               "Pictures"

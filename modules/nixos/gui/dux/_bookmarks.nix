@@ -7,6 +7,11 @@ _: {
     }
     {
       icon = "";
+      label = "Books";
+      path = "/home/sumelan/Books";
+    }
+    {
+      icon = "";
       label = "Documents";
       path = "/home/sumelan/Documents";
     }
@@ -19,6 +24,11 @@ _: {
       icon = "";
       label = "Pictures";
       path = "/home/sumelan/Pictures";
+    }
+    {
+      icon = "";
+      label = "Projects";
+      path = "/home/sumelan/Projects";
     }
     {
       icon = "";

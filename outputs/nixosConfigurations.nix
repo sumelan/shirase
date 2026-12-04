@@ -28,7 +28,6 @@
         inputs.${name}.${modules}.${opt};
     in [
       (mkModules {name = "hjem";})
-      (mkModules {name = "x-plymouth";})
       (mkModules {name = "nix-secrets";})
       (mkModules {name = "preservation";})
       (mkModules {name = "inshellah";})

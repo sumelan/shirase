@@ -28,12 +28,6 @@
     )
   );
 in {
-  # plymouth
-  x-plymouth = {
-    variant = "dark"; # "light" (default), "dark" or "classic"
-    statusLines = 5; # boot statuses listed under the progress bar; 0 hides them
-  };
-
   boot = {
     kernelPackages = latestKernelPackage;
 
@@ -58,6 +52,8 @@ in {
       };
     };
   };
+
+  services.bootvine.enable = true;
 
   # boot partition
   fileSystems = {
