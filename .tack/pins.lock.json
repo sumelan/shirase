@@ -4,6 +4,7 @@
     "helium": "github:amaanq/helium-flake",
     "hjem": "github:feel-co/hjem",
     "hylki": "github:clementpoiret/hylki-flake",
+    "kobodl": "github:sumelan/kobo-book-downloader/jp-books",
     "nix-index-database": "github:nix-community/nix-index-database",
     "nix-secrets": "github:unnamed-systems/nix-secrets",
     "nixpkgs": "github:nixos/nixpkgs/nixos-unstable",
@@ -61,6 +62,15 @@
     "rev": "57f5f704ed74c015bf1de1aad362e4b2962a3145",
     "narHash": "sha256-jbFVHGu/tAi0AArVSLh76hBamDOgLZ7RQQA6AG6xoeM=",
     "lastModified": 1795426402
+  },
+  "kobodl": {
+    "type": "github",
+    "owner": "sumelan",
+    "repo": "kobo-book-downloader",
+    "rev": "cfb048268a10f53d8f7099e0cef4c527630667e4",
+    "narHash": "sha256-D7fTxwm2Mlf41XJQ4TvnFixmZehtg90Ru3rILoiktEA=",
+    "lastModified": 1796374361,
+    "public": true
   },
   "monstar": {
     "type": "github",
@@ -142,9 +152,9 @@
     "type": "github",
     "owner": "sonorahq",
     "repo": "sonora",
-    "rev": "e6d65a83ea5bfb0a359b97f9452eaa31f2ab2628",
-    "narHash": "sha256-mkPgUGOaRMRh7ueXHW6iqScSHtwx6z+RXRbf9LtdkNM=",
-    "lastModified": 1796342943,
+    "rev": "6722a494d56304a8f97c6ca883a0740e92063dce",
+    "narHash": "sha256-luAbjHOJjCNyKqMiIONdnFRKqsVp4jf39OH3+OxgOHU=",
+    "lastModified": 1796387708,
     "public": true
   }
 }

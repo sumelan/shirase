@@ -72,3 +72,6 @@ url = "gh:rockorager/monstar"
 
 [inputs.hylki]
 url = "gh:clementpoiret/hylki-flake"
+
+[inputs.kobodl]
+url = "gh:sumelan/kobo-book-downloader/jp-books"
