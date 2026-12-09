@@ -75,3 +75,6 @@ url = "gh:rockorager/monstar"
 
 [inputs.hylki]
 url = "gh:clementpoiret/hylki-flake"
+
+[inputs.dms]
+url = "gh:duxlabs-dev/dux-shell"
