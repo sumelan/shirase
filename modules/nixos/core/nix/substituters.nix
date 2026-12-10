@@ -13,10 +13,12 @@ _: {
     ];
 
     extra-substituters = [
+      "https://sweet-ime.cachix.org"
       "https://sonora.cachix.org"
     ];
 
     extra-trusted-public-keys = [
+      "sweet-ime.cachix.org-1:KrnImhtgcdSD1qlYusdBprFJWl/AsgL24H+QUwDZbIY="
       "sonora.cachix.org-1:qbPeDsvZPbwUWHpQS5Oe0bjz5oHAVscHem+MCzwrc9Q="
     ];
   };

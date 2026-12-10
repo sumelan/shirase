@@ -46,6 +46,9 @@ url = "gh:nix-community/nix-index-database"
 [inputs.nvf]
 url = "gh:notashelf/nvf"
 
+[inputs.helium]
+url = "gh:amaanq/helium-flake"
+
 [inputs.inshellah]
 url = "gh:manic-systems/inshellah"
 
@@ -55,17 +58,11 @@ url = "gh:unnamed-systems/nix-secrets"
 [inputs.preservation]
 url = "gh:nix-community/preservation"
 
-[inputs.sonora]
-url = "gh:sonorahq/sonora"
-
-[inputs.nix-meltype]
-url = "gh:aster-void/nix-meltype"
-
-[inputs.helium]
-url = "gh:amaanq/helium-flake"
-
 [inputs.niri-nix]
 url = "cb:BANanaD3V/niri-nix"
+
+[inputs.dms]
+url = "gh:duxlabs-dev/dux-shell"
 
 [inputs.dux-plugin-registry]
 url = "gh:duxlabs-dev/dux-plugin-registry"
@@ -76,5 +73,8 @@ url = "gh:rockorager/monstar"
 [inputs.hylki]
 url = "gh:clementpoiret/hylki-flake"
 
-[inputs.dms]
-url = "gh:duxlabs-dev/dux-shell"
+[inputs.sonora]
+url = "gh:sonorahq/sonora"
+
+[inputs.sweet-ime]
+url = "gh:frost-1256/sweet-ime"

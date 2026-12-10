@@ -29,9 +29,9 @@ in {
             inherit desc;
           };
       in {
-        "Mod+Space" = {
+        "Mod" = {
           _props.hotkey-overlay-title = duxKey "Application Launcher";
-          spawn = ["dms" "ipc" "call" "spotlight" "toggle"];
+          release = {spawn = ["dms" "ipc" "call" "spotlight" "toggle"];};
         };
         "Mod+Y" = {
           _props.hotkey-overlay-title = duxKey "Clipboard Manager";

@@ -24,8 +24,9 @@
         dms_settings_search = {trigger = "?";};
       };
       centeringMode = "index";
-      configVersion = 42;
+      configVersion = 50;
       connectedFrameBarStyleBackups = {};
+      controlCenterColumns = 8;
       controlCenterWidgets = [
         {
           enabled = true;
@@ -178,6 +179,7 @@
           id = "notifications";
         }
       ];
+      density = "comfortable";
       displayFontFamily = config.custom.fonts.regular;
       dmsWindowsFloatingSeeded = ["niri"];
       dockConfigs = [
@@ -225,7 +227,7 @@
           showOverflowBadge = true;
           showTrash = false;
           smartAutoHide = false;
-          spacing = 4;
+          spacing = 8;
           taskbarAlign = "center";
           transparency = 1;
           trashCustomCommand = "";
@@ -264,6 +266,7 @@
       frameShowOnOverview = true;
       # gteeter configuration here
       hostSurfaceColor = "default";
+      interfaceStyle = "expressive";
       launcherStyle = "island";
       # lock configuration here
       mediaExcludePlayers = [
@@ -289,7 +292,7 @@
         };
       };
       soundLogin = false;
-      soundNewNotification = false;
+      soundNewNotification = true;
       springBounce = 1;
       systemTrayIconTintMode = "none";
       textRenderQuality = 0;

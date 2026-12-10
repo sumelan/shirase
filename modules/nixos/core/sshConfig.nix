@@ -34,7 +34,7 @@ in {
             IdentityFile ~/.ssh/id_ed25519
 
           Host minibookx
-            HostName 192.168.68.56
+            HostName 192.168.68.52
             Port 22
             User sumelan
 

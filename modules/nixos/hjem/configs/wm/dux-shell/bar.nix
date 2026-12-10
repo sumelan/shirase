@@ -23,8 +23,9 @@ _: {
           id = "default";
           innerPadding = 4;
           island = true;
+          islandCompactThickness = 38;
           islandDashTabs = false;
-          islandFloating = false;
+          islandFloating = true;
           islandHighContrast = false;
           islandHomeLayout = [
             {
@@ -69,11 +70,14 @@ _: {
             }
           ];
           islandMediaAutoSwitch = true;
-          islandNotch = true;
+          islandMediaLyrics = true;
+          islandMediaScrollLyrics = true;
+          islandNotch = false;
           islandNotificationPopups = false;
           islandPalette = "default";
           islandPlacement = "edge";
           islandRouteLauncher = "follow";
+          islandSatelliteGap = 12;
           islandSystemOsd = false;
           islandWidgetStash = {
             entry = {
@@ -154,20 +158,42 @@ _: {
           rightWidgets = [
             {
               enabled = true;
-              id = "cpuUsage";
+              id = "sysmon";
+              metrics = [
+                {
+                  device = "cpu";
+                  vals = ["usage"];
+                }
+              ];
+              popout = "processes";
             }
             {
               enabled = true;
-              id = "memUsage";
-              showInGb = true;
+              id = "sysmon";
+              metrics = [
+                {
+                  device = "memory";
+                  percent = false;
+                  vals = ["used"];
+                }
+              ];
+              popout = "processes";
             }
             {
-              diskUsageMode = 0;
               enabled = true;
-              id = "diskUsage";
-              mountPath = "/persist";
+              id = "sysmon";
+              label = "both";
+              metrics = [
+                {
+                  device = "disk";
+                  mount = "/persist";
+                  vals = ["space"];
+                }
+              ];
+              popout = "processes";
             }
             {
+              batteryDirection = "vertical";
               batteryStyle = "icon";
               enabled = true;
               id = "battery";
@@ -184,6 +210,7 @@ _: {
           transparency = 1;
           visible = true;
           widgetFollowInterfaceStyle = true;
+          widgetPadding = 8;
           widgetStyle = "pills";
           widgetTransparency = 1;
         }
@@ -223,8 +250,28 @@ _: {
           rightWidgets = [
             "systemTray"
             "clipboard"
-            "cpuUsage"
-            "memUsage"
+            {
+              enabled = true;
+              id = "sysmon";
+              metrics = [
+                {
+                  device = "cpu";
+                  vals = ["usage"];
+                }
+              ];
+              popout = "processes";
+            }
+            {
+              enabled = true;
+              id = "sysmon";
+              metrics = [
+                {
+                  device = "memory";
+                  vals = ["used"];
+                }
+              ];
+              popout = "processes";
+            }
             "notificationButton"
             "battery"
             "controlCenterButton"
@@ -236,6 +283,7 @@ _: {
           transparency = 1;
           visible = true;
           widgetFollowInterfaceStyle = true;
+          widgetPadding = 8;
           widgetTransparency = 1;
         }
         {
@@ -302,6 +350,7 @@ _: {
           useOverlayLayer = false;
           visible = true;
           widgetFollowInterfaceStyle = true;
+          widgetPadding = 8;
           widgetStyle = "pills";
           widgetTransparency = 1;
         }

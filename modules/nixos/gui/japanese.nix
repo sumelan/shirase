@@ -4,15 +4,16 @@
   customLib,
   ...
 }: let
+  tomlFmt = pkgs.formats.toml {};
   inherit (customLib.niri) hotkey;
 in {
   i18n.inputMethod = {
     enable = true;
     type = "fcitx5";
-    fcitx5 = let
-      meltype = inputs.nix-meltype.packages.${pkgs.stdenv.hostPlatform.system}.default;
-    in {
-      addons = [meltype];
+    fcitx5 = {
+      addons = [
+        inputs.sweet-ime.packages.${pkgs.stdenv.hostPlatform.system}.default
+      ];
       waylandFrontend = true;
       settings = {
         inputMethod = {
@@ -20,10 +21,10 @@ in {
           "Groups/0" = {
             Name = "Default";
             "Default Layout" = "us";
-            DefaultIM = "meltype";
+            DefaultIM = "sweetime";
           };
           "Groups/0/Items/0".Name = "keyboard-us";
-          "Groups/0/Items/1".Name = "meltype";
+          "Groups/0/Items/1".Name = "sweetime";
         };
 
         addons.classicui.globalSection = {
@@ -39,13 +40,58 @@ in {
   };
 
   hjem.users.sumelan = {
-    xdg.data.files = let
-      themeDir = "fcitx5/themes/sakura";
-      sakura = file: "${pkgs.fcitx5-mellow-themes}/share/fcitx5/themes/mellow-sakura-dark/${file}";
-    in {
-      "${themeDir}/highlight.svg".source = sakura "highlight.svg";
-      "${themeDir}/panel.svg".source = sakura "panel.svg";
-      "${themeDir}/theme.conf".source = sakura "theme.conf";
+    xdg.config.files."sweet-ime/config.toml" = {
+      generator = tomlFmt.generate "config.toml";
+      value = {
+        options = {
+          always_show_suggestions = false;
+          animation_speed = "fast";
+          auto_low_load = true;
+          calculator = true;
+          candidate_accent_bar = true;
+          candidate_accent_bar_width = 3;
+          candidate_border_width = 1;
+          candidate_corner_radius = 8;
+          candidate_font_weight = "current";
+          candidate_gaming_border_width = 1.8;
+          candidate_number_label_style = "current";
+          candidate_reading_color = "text";
+          candidate_reading_size = 1;
+          candidate_row_gap = 2;
+          candidate_selection_corner_radius = 5;
+          candidate_separator = false;
+          candidate_shadow = 1;
+          dates = true;
+          emoji = true;
+          english_katakana = true;
+          english_words = true;
+          gaming_mode = false;
+          google_cloud = false;
+          halfwidth_space = true;
+          halfwidth_symbols = true;
+          learning = true;
+          live_conversion = true;
+          live_debounce_ms = 0;
+          mode_indicator = true;
+          neural = true;
+          private_fields = true;
+          private_mode = false;
+          punctuation_style = "japanese";
+          shift_one_word = true;
+          show_typed_input = false;
+          simeji_cloud = false;
+          suggestions = true;
+          theme = "adwaita";
+          undo_commit = true;
+          update_check = false;
+          window_fade = true;
+        };
+        settings_app = {sidebar = "full";};
+        update = {
+          last_check = 1796893727;
+          skip = "";
+        };
+      };
     };
   };
 
@@ -54,7 +100,7 @@ in {
       "Ctrl+Space" = {
         _props.hotkey-overlay-title = hotkey {
           color = "#ca9ee6";
-          name = "󰗊  Meltype";
+          name = "󰗊  Sweet IME";
           desc = "Switch input method";
         };
         spawn = ["fcitx5-remote" "-t"];
@@ -63,8 +109,7 @@ in {
 
     fileSystem = {
       cache.home.directories = [
-        # meltype settings and metadata
-        ".local/share/Meltype"
+        ".local/share/sweet-ime"
       ];
     };
   };

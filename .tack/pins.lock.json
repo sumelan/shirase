@@ -11,7 +11,8 @@
     "nix-secrets": "github:unnamed-systems/nix-secrets",
     "nixpkgs": "github:nixos/nixpkgs/nixos-unstable",
     "nvf": "github:notashelf/nvf",
-    "sonora": "github:sonorahq/sonora"
+    "sonora": "github:sonorahq/sonora",
+    "sweet-ime": "github:frost-1256/sweet-ime"
   },
   "comview": {
     "type": "github",
@@ -117,14 +118,6 @@
     "lastModified": 1796554698,
     "public": true
   },
-  "nix-meltype": {
-    "type": "github",
-    "owner": "aster-void",
-    "repo": "nix-meltype",
-    "rev": "8066327526ec15fa9ac8c9ea265de9a044fcbe4e",
-    "narHash": "sha256-wAMIScjwyNLvfenDoUEjqOuVTLwG6rj8S7YkuC4kSzU=",
-    "lastModified": 1794207147
-  },
   "nix-secrets": {
     "type": "github",
     "owner": "unnamed-systems",
@@ -167,6 +160,15 @@
     "rev": "8a5a31cd96d689b6f44bf05d23a8c8410aed33f1",
     "narHash": "sha256-6aBlypD2G8OqdonlTLxbUO/xQole/oo13wpRqth4Kwc=",
     "lastModified": 1796778375,
+    "public": true
+  },
+  "sweet-ime": {
+    "type": "github",
+    "owner": "frost-1256",
+    "repo": "sweet-ime",
+    "rev": "08beae49b33f74ec5753f2a3a2ac79050386cea5",
+    "narHash": "sha256-maXqQ5ZZE0GcZmlYJCtxKgxIt5RIMgaddP6D25UmcyE=",
+    "lastModified": 1796891720,
     "public": true
   }
 }
