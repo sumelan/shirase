@@ -25,18 +25,18 @@
     "type": "github",
     "owner": "duxlabs-dev",
     "repo": "dux-shell",
-    "rev": "2f29431ecdff098e87da1613229c9d826d7cb5d8",
-    "narHash": "sha256-WlTBZsTTlxjCW2RDf8VVNt/magxvLh1IcgCbeyI0Jds=",
-    "lastModified": 1796808435,
+    "rev": "ebf763cd3c821f79f2d4a91a3a233f3654464a76",
+    "narHash": "sha256-+s4iiyvz5oa098bFASe+xW/K9G93Tm3m4GXjwiVYq8s=",
+    "lastModified": 1797066324,
     "public": true
   },
   "dux-plugin-registry": {
     "type": "github",
     "owner": "duxlabs-dev",
     "repo": "dux-plugin-registry",
-    "rev": "02ca2eba4e32dae9a0793fc11549680b325df89f",
-    "narHash": "sha256-EV8UU69fuaqgJ1kTqERXY8JZQxiQqVtGV6wdQ7Zlk1k=",
-    "lastModified": 1796805193,
+    "rev": "dbc536b268f2c448db6b325394fbacf3ea990e41",
+    "narHash": "sha256-RcdDlmEM4cA6BgRX/zZDG0fGwHNFViaeB58cyjjyE8M=",
+    "lastModified": 1797030055,
     "public": true
   },
   "helium": {
@@ -121,9 +121,9 @@
     "type": "github",
     "owner": "nixos",
     "repo": "nixpkgs",
-    "rev": "f13cc2263db2091fb4650f8029eb334455cbde33",
-    "narHash": "sha256-MUOpxIfAgUwK21CCfOOVW5fUuVQZp0NF0aIqd5iCPYA=",
-    "lastModified": 1796541329,
+    "rev": "a349d4b3ce421fa2a68b233bf13609665ebf0884",
+    "narHash": "sha256-CiN1yJeCXmymj87irCF6TEvUCqZU7dRwN0C91bQ5t/Y=",
+    "lastModified": 1796840808,
     "public": true
   },
   "nvf": {

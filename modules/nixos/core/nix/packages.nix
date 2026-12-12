@@ -7,7 +7,6 @@
         nix-fast-build
         colmena
         ;
-      nixpkgs-review = prev.nixpkgs-review.override {withNom = true;};
     })
   ];
 

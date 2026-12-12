@@ -22,6 +22,8 @@ in {
       "dpaefegpjhgeplnkomgbcmmlffkijbgp"
       # kagi translate
       "alblebhaoakdgapamjdifdfnaicpnklm"
+      # kagi small web
+      "fpkdkmpobclemkibekgnidcoooijbjdf"
       # catppuccin-frappe
       "olhelnoplefjdmncknfphenjclimckaf"
       # SponsorBlock for YouTube - Skip Sponsorships

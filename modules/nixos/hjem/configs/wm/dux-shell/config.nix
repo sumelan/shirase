@@ -272,6 +272,7 @@
       mediaExcludePlayers = [
         "helium"
         "Jellyfin Desktop"
+        "org.kde.kdeconnect.app"
       ];
       monoFontFamily = config.custom.fonts.monospace;
       niriLayoutBorderSize = -1;

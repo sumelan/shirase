@@ -28,6 +28,15 @@ _: {
     # polkit
     polkit = {
       enable = true;
+      settings.Polkitd.ExpirationSeconds = 60;
+      extraConfig = ''
+        polkit.addRule(function(action, subject) {
+          if (action.id == "org.freedesktop.policykit.exec"
+              || action.id.indexOf("org.freedesktop.systemd1.") == 0) {
+            return polkit.Result.AUTH_ADMIN_KEEP;
+          }
+        });
+      '';
       enablePkexecWrapper = true;
     };
   };
