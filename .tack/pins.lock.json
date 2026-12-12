@@ -4,7 +4,6 @@
     "dux-plugin-registry": "github:duxlabs-dev/dux-plugin-registry",
     "helium": "github:amaanq/helium-flake",
     "hjem": "github:feel-co/hjem",
-    "hylki": "github:clementpoiret/hylki-flake",
     "kobodl": "github:sumelan/kobo-book-downloader/jp-books",
     "monstar": "github:rockorager/monstar",
     "nix-index-database": "github:nix-community/nix-index-database",
@@ -56,15 +55,6 @@
     "rev": "1b32026163d76a9a4c7825aaf0f1a350babb21d3",
     "narHash": "sha256-Mg1C5oy6BBuDm9rPtVSLp0MtwaAvqhRV6kK5SMXQ1MU=",
     "lastModified": 1796609731,
-    "public": true
-  },
-  "hylki": {
-    "type": "github",
-    "owner": "clementpoiret",
-    "repo": "hylki-flake",
-    "rev": "e2771fe09d088e5e9f8b86981f3cdca78bdca806",
-    "narHash": "sha256-tW4RhqxVHd9Dks4sTbTRj0euKq3vThu5CjeyncCV/yU=",
-    "lastModified": 1796729529,
     "public": true
   },
   "inshellah": {

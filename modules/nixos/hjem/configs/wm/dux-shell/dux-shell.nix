@@ -30,8 +30,12 @@ in {
           };
       in {
         "Mod" = {
+          _props.hotkey-overlay-title = duxKey "Spotlight Bar";
+          release = {spawn = ["dms" "ipc" "call" "spotlight-bar" "toggle"];};
+        };
+        "Mod+Space" = {
           _props.hotkey-overlay-title = duxKey "Application Launcher";
-          release = {spawn = ["dms" "ipc" "call" "spotlight" "toggle"];};
+          spawn = ["dms" "ipc" "call" "launcher" "toggle"];
         };
         "Mod+Y" = {
           _props.hotkey-overlay-title = duxKey "Clipboard Manager";

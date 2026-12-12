@@ -22,7 +22,7 @@
       settings.nixd = let
         inputs =
           # nix
-          ''(removeAttrs (import "${flake}/.tack") ["" "__functor"])'';
+          ''(removeAttrs (import "${flake}/.tack") ["__functor" "_meta" "_patched"])'';
 
         myFlake =
           # nix

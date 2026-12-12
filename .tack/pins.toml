@@ -70,9 +70,6 @@ url = "gh:duxlabs-dev/dux-plugin-registry"
 [inputs.monstar]
 url = "gh:rockorager/monstar"
 
-[inputs.hylki]
-url = "gh:clementpoiret/hylki-flake"
-
 [inputs.sonora]
 url = "gh:sonorahq/sonora"
 

@@ -97,9 +97,7 @@ in {
               }
               # The whole dconf database (user) — GNOME Settings, shell prefs, per-app gsettings
               ".config/dconf"
-              # the account list (login name, host, services)
-              ".config/goa-1.0"
-              # GOA tokens + all libsecret secrets;
+              # all libsecret secrets;
               {
                 directory = ".local/share/keyrings";
                 mode = "0700";
