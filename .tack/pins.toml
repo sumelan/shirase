@@ -35,7 +35,7 @@ type = "fetch"
 url = "gh:sumelan/comview/flake"
 
 [inputs.kobodl]
-url = "gh:sumelan/kobo-book-downloader/jp-books"
+url = "gh:sumelan/kobo-book-downloader/feat/jpBook"
 
 [inputs.hjem]
 url = "gh:feel-co/hjem"

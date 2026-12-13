@@ -4,7 +4,7 @@
     "dux-plugin-registry": "github:duxlabs-dev/dux-plugin-registry",
     "helium": "github:amaanq/helium-flake",
     "hjem": "github:feel-co/hjem",
-    "kobodl": "github:sumelan/kobo-book-downloader/jp-books",
+    "kobodl": "github:sumelan/kobo-book-downloader/feat/jpBook",
     "monstar": "github:rockorager/monstar",
     "nix-index-database": "github:nix-community/nix-index-database",
     "nix-secrets": "github:unnamed-systems/nix-secrets",
@@ -69,9 +69,9 @@
     "type": "github",
     "owner": "sumelan",
     "repo": "kobo-book-downloader",
-    "rev": "cfb048268a10f53d8f7099e0cef4c527630667e4",
-    "narHash": "sha256-D7fTxwm2Mlf41XJQ4TvnFixmZehtg90Ru3rILoiktEA=",
-    "lastModified": 1796374361,
+    "rev": "0c2e3c2127e0e9ce7f0f7600806733aca870ea04",
+    "narHash": "sha256-E+E/UpHO9veCQ8fuys3fcSG2EWV/jugy87qlnjzdWJM=",
+    "lastModified": 1797121682,
     "public": true
   },
   "monstar": {
@@ -156,9 +156,9 @@
     "type": "github",
     "owner": "frost-1256",
     "repo": "sweet-ime",
-    "rev": "08beae49b33f74ec5753f2a3a2ac79050386cea5",
-    "narHash": "sha256-maXqQ5ZZE0GcZmlYJCtxKgxIt5RIMgaddP6D25UmcyE=",
-    "lastModified": 1796891720,
+    "rev": "419928d4c318c6ce02b36d755d0436ca40ea3ca1",
+    "narHash": "sha256-csC4l5Fgqgx6tIOS+G7PoYRypO6dXmxYectYF4V9mos=",
+    "lastModified": 1797078236,
     "public": true
   }
 }
