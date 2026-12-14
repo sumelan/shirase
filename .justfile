@@ -4,7 +4,6 @@ set shell := ["nu", "-c"]
 export NH_FLAKE := `echo $env.PWD`
 export HOSTNAME := `hostname`
 export NIXPKGS_ALLOW_UNFREE := "1"
-export NIX_SHOW_STATS := "1"
 
 [group('DEFAULT')]
 [doc('List the recipes.')]
@@ -58,13 +57,11 @@ export NIX_SHOW_STATS := "1"
     git add -A
 
 [group('EVAL')]
-[doc('Measure eval time on each host.')]
+[doc('Evaluate Nix expression on current host.')]
 @eval:
-    hyperfine 'nix eval .#nixosConfigurations.{{ HOSTNAME }}.config.system.build.toplevel --substituters " " --option eval-cache false --raw --read-only'
-
-[group('EVAL')]
-[doc('Write a JSON file that contains nix evaluator stats.')]
-@stats:
     nix eval .#nixosConfigurations.{{ HOSTNAME }}.config.system.build.toplevel --substituters " " --option eval-cache false --raw --read-only
 
-
+[group('EVAL')]
+[doc('Measure eval time on current host')]
+@time:
+    hyperfine 'nix eval .#nixosConfigurations.{{ HOSTNAME }}.config.system.build.toplevel --substituters " " --option eval-cache false --raw --read-only'

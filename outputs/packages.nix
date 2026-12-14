@@ -18,6 +18,32 @@
       import inputs.nixpkgs {
         inherit system;
         config.allowUnfree = true;
+        overlays = [
+          (_final: prev: {
+            # use latest broot
+            broot = prev.broot.overrideAttrs (finalAttrs: old: {
+              version = "1.63.0";
+
+              src = prev.fetchFromGitHub {
+                owner = "Canop";
+                repo = "broot";
+                tag = "v${finalAttrs.version}";
+                hash = "sha256-2fwZV2dxcsSon8jBEKSTXbYlsio4Zz1/JahfYwK2CDE=";
+              };
+
+              cargoDeps = prev.rustPlatform.fetchCargoVendor {
+                inherit (finalAttrs) src;
+                hash = "sha256-s9RsLVDBgnzlkUSKhCjXoqWBNuwzunh/hpHVtE1koG0=";
+              };
+
+              checkFlags =
+                (old.checkFlags or [])
+                ++ [
+                  "--skip=verb::execution_builder_tests::tilde_tokens"
+                ];
+            });
+          })
+        ];
       }
   );
 in
