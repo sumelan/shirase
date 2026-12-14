@@ -6,6 +6,7 @@
     "hjem": "github:feel-co/hjem",
     "kobodl": "github:sumelan/kobo-book-downloader/feat/jpBook",
     "monstar": "github:rockorager/monstar",
+    "niri-nix": "git+https://codeberg.org/BANanaD3V/niri-nix",
     "nix-index-database": "github:nix-community/nix-index-database",
     "nix-secrets": "github:unnamed-systems/nix-secrets",
     "nixpkgs": "github:nixos/nixpkgs/nixos-unstable",
@@ -95,9 +96,9 @@
     "type": "git",
     "url": "https://codeberg.org/BANanaD3V/niri-nix",
     "ref": "HEAD",
-    "rev": "2bf797ee5a2fa16b5699b9dc582350654d342b72",
-    "narHash": "sha256-tp8aArbo2blNkTbKw27/fWFO2gLtgRqJT+2lXyXAkxw=",
-    "lastModified": 1794096592
+    "rev": "8c8bbf00b1f83233eed0de554290cb8b8081a692",
+    "narHash": "sha256-6byKKe5E0fJ+iTG8Mo7T210F25V/2a+KhtiLz0SHUSw=",
+    "lastModified": 1797234421
   },
   "nix-index-database": {
     "type": "github",
