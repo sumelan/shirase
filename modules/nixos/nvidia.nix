@@ -1,26 +1,15 @@
-{
-  inputs,
-  config,
-  pkgs,
-  ...
-}: {
-  services = {
-    # set videodrivers to nvidia
-    xserver.videoDrivers = ["nvidia"];
+{config, ...}: {
+  hardware.graphics.enable = true;
+  services.xserver.videoDrivers = ["nvidia"];
+
+  hardware.nvidia = {
+    modesetting.enable = true; # required for Wayland
+    open = false; # use official drivers
+    package = config.boot.kernelPackages.nvidiaPackages.stable;
+    powerManagement.enable = true;
   };
 
-  hardware = {
-    graphics = {
-      enable = true;
-      enable32Bit = true;
-    };
-
-    nvidia = {
-      package = config.boot.kernelPackages.nvidiaPackages.stable;
-      powerManagement.enable = true;
-      modesetting.enable = true; # required for Wayland
-      # use official drivers
-      open = false;
-    };
-  };
+  # Load NVIDIA early so the DRM device exists before greetd starts
+  boot.initrd.kernelModules = ["nvidia" "nvidia_modeset" "nvidia_uvm" "nvidia_drm"];
+  boot.kernelParams = ["nvidia-drm.modeset=1" "nvidia-drm.fbdev=1"];
 }
