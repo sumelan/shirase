@@ -26,36 +26,36 @@
     "type": "github",
     "owner": "duxlabs-dev",
     "repo": "dux-shell",
-    "rev": "ebf763cd3c821f79f2d4a91a3a233f3654464a76",
-    "narHash": "sha256-+s4iiyvz5oa098bFASe+xW/K9G93Tm3m4GXjwiVYq8s=",
-    "lastModified": 1797066324,
+    "rev": "6a66dd9dda82270aa9971105ea3c9ecfc26e15b6",
+    "narHash": "sha256-zClmRwZ91lEcc4ZWi9Hry8R+9Ax5sVKSG8jaMVnBonw=",
+    "lastModified": 1797308703,
     "public": true
   },
   "dux-plugin-registry": {
     "type": "github",
     "owner": "duxlabs-dev",
     "repo": "dux-plugin-registry",
-    "rev": "dbc536b268f2c448db6b325394fbacf3ea990e41",
-    "narHash": "sha256-RcdDlmEM4cA6BgRX/zZDG0fGwHNFViaeB58cyjjyE8M=",
-    "lastModified": 1797030055,
+    "rev": "dc26f4aa7f28fab4cc2d11b01af8943aed1461cd",
+    "narHash": "sha256-LWIsKC9vSUwq3R4+hEkBqRzI9UrY6E+OtjVS3Pna8+g=",
+    "lastModified": 1797318311,
     "public": true
   },
   "helium": {
     "type": "github",
     "owner": "amaanq",
     "repo": "helium-flake",
-    "rev": "c4f105d22c60281f85e7216cebaa02a5e87dd6d7",
-    "narHash": "sha256-N7XkU95H/JrHk9S2lSTLhXFYAfSGQJrTyXiuZWdvm8M=",
-    "lastModified": 1796659217,
+    "rev": "1b1b02ddd4f4d07b7db5eb2933558fd111121135",
+    "narHash": "sha256-PN7yWQhErMfXuPsYc+aSRDLmA+3IqCr0cv38ieo08gc=",
+    "lastModified": 1797283804,
     "public": true
   },
   "hjem": {
     "type": "github",
     "owner": "feel-co",
     "repo": "hjem",
-    "rev": "1b32026163d76a9a4c7825aaf0f1a350babb21d3",
-    "narHash": "sha256-Mg1C5oy6BBuDm9rPtVSLp0MtwaAvqhRV6kK5SMXQ1MU=",
-    "lastModified": 1796609731,
+    "rev": "c16b1c02a27e93e6102c2b4814c521bc5127c652",
+    "narHash": "sha256-Np6rVRWsKrhy4C3B97fC1Ru7dQ7I7QHRWbiB+uVxj60=",
+    "lastModified": 1797214812,
     "public": true
   },
   "inshellah": {
@@ -79,9 +79,9 @@
     "type": "github",
     "owner": "rockorager",
     "repo": "monstar",
-    "rev": "763af8b788f7d82b400548da91b43aaa7527ced6",
-    "narHash": "sha256-gS8igPmCQpB0FdBtuCxzNNQ9fS2DLmPBaaIW0rQ+XNw=",
-    "lastModified": 1796569529,
+    "rev": "e35803169227a53db8c6cec36de43c768ebf6097",
+    "narHash": "sha256-AnwM52qyimRZ29a1TU5pKF7QWJ/q7JlN/anSqqjObDw=",
+    "lastModified": 1797171266,
     "public": true
   },
   "my-secrets": {
@@ -104,18 +104,18 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "nix-index-database",
-    "rev": "8b44a868d76dad6f757029e918541b3803a3539d",
-    "narHash": "sha256-HD+gzu9E9NDrh3T5CaZiCwP5JRKhu3PpNLgGcw9EtDk=",
-    "lastModified": 1796554698,
+    "rev": "994c41041a6b4f1e58d01fe07f69a881553678e7",
+    "narHash": "sha256-hhm/mu8BU4J3NYffSz8I7B/NChaKE8M5kbU0f/xFMGY=",
+    "lastModified": 1797180189,
     "public": true
   },
   "nix-secrets": {
     "type": "github",
     "owner": "unnamed-systems",
     "repo": "nix-secrets",
-    "rev": "51e3684cc599d21203d97297de0b93cd9444629d",
-    "narHash": "sha256-oh4xtHfCTVc6IyfA0RgayvS1UaI9ZGmavv4vZ/erXPU=",
-    "lastModified": 1796758259,
+    "rev": "967083eef3f470a8588d7ae9823ffd201c7fb280",
+    "narHash": "sha256-YumIUEJJL8HdEde8go+ppNfDMTGF81KX4ICipBzhLKU=",
+    "lastModified": 1797076625,
     "public": true
   },
   "nixpkgs": {
@@ -131,9 +131,9 @@
     "type": "github",
     "owner": "notashelf",
     "repo": "nvf",
-    "rev": "e5cd00133097e93b73860c6551d836619cdae531",
-    "narHash": "sha256-Z9ejE8Szh3brmVigH9zHZ19QBTs8HHWkqN/BePe2PVc=",
-    "lastModified": 1796764695,
+    "rev": "d9a575fc2465ee278242cc1a426a9bddb46cd66c",
+    "narHash": "sha256-3Dmidua2s9TIK3s3KPqgClEgpk2yxJX/3nDbtM+xq3o=",
+    "lastModified": 1797273963,
     "public": true
   },
   "preservation": {
@@ -148,18 +148,18 @@
     "type": "github",
     "owner": "sonorahq",
     "repo": "sonora",
-    "rev": "8a5a31cd96d689b6f44bf05d23a8c8410aed33f1",
-    "narHash": "sha256-6aBlypD2G8OqdonlTLxbUO/xQole/oo13wpRqth4Kwc=",
-    "lastModified": 1796778375,
+    "rev": "127f802c0fb8916432878b03fd08503a8ef9eaa6",
+    "narHash": "sha256-F/Eba/mwzzS2yDGj1OTDttx9HLMdVX662B3EfkpXlIM=",
+    "lastModified": 1797281114,
     "public": true
   },
   "sweet-ime": {
     "type": "github",
     "owner": "frost-1256",
     "repo": "sweet-ime",
-    "rev": "419928d4c318c6ce02b36d755d0436ca40ea3ca1",
-    "narHash": "sha256-csC4l5Fgqgx6tIOS+G7PoYRypO6dXmxYectYF4V9mos=",
-    "lastModified": 1797078236,
+    "rev": "4dd032d8dbe523ac20fcac05882c57470e95de20",
+    "narHash": "sha256-xFpk0sQp7Oi4YgGOjW56k1jaGGAe8/Xtz7SVyPeA6ic=",
+    "lastModified": 1797311068,
     "public": true
   }
 }
