@@ -1,6 +1,11 @@
-_: {
+{pkgs, ...}: {
   services.audiobookshelf = {
     enable = true;
+    package = pkgs.audiobookshelf.override {
+      ffmpeg_9-headless = pkgs.ffmpeg_9-headless.override {
+        withUnfree = true; # Allow unfree dependencies (for Nvidia features notably)
+      };
+    };
     host = "0.0.0.0"; # "127.0.0.1" means localhost only
     port = 8234;
     openFirewall = true;
@@ -16,11 +21,6 @@ _: {
 
   custom.fileSystem = {
     persist.root.directories = [
-      {
-        directory = "/var/lib/audiobookshelf/library";
-        user = "audiobookshelf";
-        group = "audiobookshelf";
-      }
       # metadata backups
       {
         directory = "/var/lib/audiobookshelf/backups";

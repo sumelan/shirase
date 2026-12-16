@@ -33,8 +33,8 @@ _: {
     {
       invocation = "unar";
       external = "unar {file:space-separated}";
+      set_working_dir = true;
       leave_broot = false;
-      working_dir = "{root}";
     }
     {
       invocation = "drag";

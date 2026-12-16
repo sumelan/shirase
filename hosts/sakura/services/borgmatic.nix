@@ -62,7 +62,7 @@ in {
             ];
             repositories = [
               {
-                label = "borgbase";
+                label = "/backup";
                 path = "ssh://l78rf7w1@l78rf7w1.repo.borgbase.com/./repo";
               }
             ];
@@ -75,13 +75,10 @@ in {
             patterns = [
               # root patterns
               "R /media/WD4T"
-              # exclude patterns
-              "- /media/WD4T/Music"
-              "- /media/WD4T/Videos"
             ];
             repositories = [
               {
-                label = "borgbase";
+                label = "/media/WD4T";
                 path = "ssh://huyey7vy@huyey7vy.repo.borgbase.com/./repo";
               }
             ];
