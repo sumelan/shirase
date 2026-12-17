@@ -24,6 +24,25 @@ _: {
     };
 
     programs = {
+      dux-files = {
+        servers = [
+          {
+            uri = "sftp://sakura/";
+            name = "sakura";
+            scheme = "sftp";
+            lastUsedMs = 1797507370675;
+          }
+        ];
+
+        extraBookmarks = [
+          {
+            icon = "";
+            label = "media";
+            path = "/run/user/1000/gvfs/sftp:host=sakura/media/WD4T";
+          }
+        ];
+      };
+
       ssh.extraConfig = ''
         Host syncoid
           HostName 192.168.68.62

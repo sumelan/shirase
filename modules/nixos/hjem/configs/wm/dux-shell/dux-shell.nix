@@ -117,9 +117,11 @@ in {
           open-floating = true;
           block-out-from = "screen-capture";
         }
+        # polkit
         {
           match = [
-            {_props.title._raw = ''r#"^認証$"#'';} # polkit
+            {_props.app-id._raw = ''r#"^dev.duxlabs.shell$"#'';}
+            {_props.title._raw = ''r#"^認証$"#'';}
           ];
           block-out-from = "screen-capture";
         }

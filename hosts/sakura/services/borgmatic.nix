@@ -62,24 +62,72 @@ in {
             ];
             repositories = [
               {
-                label = "/backup";
+                label = "backups";
                 path = "ssh://l78rf7w1@l78rf7w1.repo.borgbase.com/./repo";
               }
             ];
           }
           // settings);
 
-      media =
+      books =
         mkIf config.custom.hardware.hdds.westernDigital
         ({
             patterns = [
               # root patterns
-              "R /media/WD4T"
+              "R /media/WD4T/Books"
             ];
             repositories = [
               {
-                label = "/media/WD4T";
-                path = "ssh://huyey7vy@huyey7vy.repo.borgbase.com/./repo";
+                label = "Books";
+                path = "ssh://zjr3w0e2@zjr3w0e2.repo.borgbase.com/./repo";
+              }
+            ];
+          }
+          // settings);
+
+      music =
+        mkIf config.custom.hardware.hdds.westernDigital
+        ({
+            patterns = [
+              # root patterns
+              "R /media/WD4T/Music"
+            ];
+            repositories = [
+              {
+                label = "Music";
+                path = "ssh://nla8pagx@nla8pagx.repo.borgbase.com/./repo";
+              }
+            ];
+          }
+          // settings);
+
+      videos =
+        mkIf config.custom.hardware.hdds.westernDigital
+        ({
+            patterns = [
+              # root patterns
+              "R /media/WD4T/Videos"
+            ];
+            repositories = [
+              {
+                label = "Videos";
+                path = "ssh://mr1bfswl@mr1bfswl.repo.borgbase.com/./repo";
+              }
+            ];
+          }
+          // settings);
+
+      voices =
+        mkIf config.custom.hardware.hdds.westernDigital
+        ({
+            patterns = [
+              # root patterns
+              "R /media/WD4T/Voices"
+            ];
+            repositories = [
+              {
+                label = "Voices";
+                path = "ssh://jxpfk4r8@jxpfk4r8.repo.borgbase.com/./repo";
               }
             ];
           }
