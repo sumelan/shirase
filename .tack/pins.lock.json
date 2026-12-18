@@ -4,7 +4,7 @@
     "dux-plugin-registry": "github:duxlabs-dev/dux-plugin-registry",
     "helium": "github:amaanq/helium-flake",
     "hjem": "github:feel-co/hjem",
-    "kobodl": "github:sumelan/kobo-book-downloader/feat/jpBook",
+    "kobodl": "github:sumelan/kobo-book-downloader/jp",
     "monstar": "github:rockorager/monstar",
     "niri-nix": "git+https://codeberg.org/BANanaD3V/niri-nix",
     "nix-index-database": "github:nix-community/nix-index-database",
@@ -70,9 +70,9 @@
     "type": "github",
     "owner": "sumelan",
     "repo": "kobo-book-downloader",
-    "rev": "0c2e3c2127e0e9ce7f0f7600806733aca870ea04",
-    "narHash": "sha256-E+E/UpHO9veCQ8fuys3fcSG2EWV/jugy87qlnjzdWJM=",
-    "lastModified": 1797121682,
+    "rev": "cfc3414e75a21b1e98f4d6c324e4bf821016ed06",
+    "narHash": "sha256-kTFsGSidtoNoUxzz17y0FplhV3iSXySNgxFy8lYvShk=",
+    "lastModified": 1797579845,
     "public": true
   },
   "monstar": {
