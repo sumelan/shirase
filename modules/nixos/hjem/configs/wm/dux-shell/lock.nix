@@ -5,7 +5,6 @@
       lockPamExternallyManaged = true;
       lockScreenFontFamily = config.custom.fonts.regular;
       lockScreenPowerOffMonitorsOnLock = false;
-
       lockScreenWidgetInstances = [
         {
           config = {

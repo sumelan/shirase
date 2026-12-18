@@ -31,6 +31,7 @@ in {
         # kdl
         ''
           include "dms/alttab.kdl" optional=true
+          include "dms/animations.kdl" optional=true
           include "dms/binds.kdl" optional=true
           include "dms/colors.kdl" optional=true
           include "dms/cursor.kdl" optional=true

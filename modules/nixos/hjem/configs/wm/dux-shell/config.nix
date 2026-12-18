@@ -24,7 +24,9 @@
         dms_settings_search = {trigger = "?";};
       };
       centeringMode = "index";
-      configVersion = 50;
+      clipboardEnterToPaste = true;
+      compositorAnimationPreset = "dms";
+      configVersion = 52;
       connectedFrameBarStyleBackups = {};
       controlCenterColumns = 8;
       controlCenterWidgets = [
@@ -292,6 +294,7 @@
           };
         };
       };
+      screenshotAnnotate = true;
       soundLogin = false;
       soundNewNotification = true;
       springBounce = 1;
