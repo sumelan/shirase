@@ -14,7 +14,6 @@
     plugins = {
       quickCapture.enable = true;
       dankKDEConnect.enable = true;
-      modernClock.enable = true;
       fcitx5Indicator.enable = true;
     };
   };

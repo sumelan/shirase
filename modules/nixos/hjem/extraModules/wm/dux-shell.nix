@@ -34,9 +34,9 @@ in {
       pkgs.ffmpeg
     ];
     xdg.config.files = {
-      "dms/.changelog-2.1" = {
+      "dms/.changelog-2.2" = {
         permissions = "666";
-        text = "2.1";
+        text = "2.2";
         type = "copy";
       };
       "dms/.firstlaunch" = {
