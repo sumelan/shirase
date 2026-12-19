@@ -24,7 +24,7 @@
         dms_settings_search = {trigger = "?";};
       };
       centeringMode = "index";
-      clipboardEnterToPaste = true;
+      clipboardEnterToPaste = false;
       compositorAnimationPreset = "dms";
       configVersion = 52;
       connectedFrameBarStyleBackups = {};
@@ -279,6 +279,7 @@
       monoFontFamily = config.custom.fonts.monospace;
       niriLayoutBorderSize = -1;
       niriLayoutGapsOverride = -2;
+      niriLayoutTransparentBackdrop = true;
       niriOverviewLauncherStyle = "spotlight";
       notificationFocusedMonitor = false;
       notificationOverlayEnabled = false;

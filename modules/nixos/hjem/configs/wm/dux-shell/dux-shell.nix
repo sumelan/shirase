@@ -29,45 +29,50 @@ in {
             inherit desc;
           };
       in {
-        "Mod" = {
-          _props.hotkey-overlay-title = duxKey "Spotlight Bar";
-          release = {spawn = ["dms" "ipc" "call" "spotlight-bar" "toggle"];};
-        };
         "Mod+Space" = {
-          _props.hotkey-overlay-title = duxKey "Application Launcher";
+          _props.hotkey-overlay-title = duxKey "Application: Open Launcher";
           spawn = ["dms" "ipc" "call" "launcher" "toggle"];
         };
+        "Mod+S" = {
+          _props.hotkey-overlay-title = duxKey "Scratchpad: Toggle";
+          spawn = ["dms" "ipc" "call" "scratchpad" "toggle" ""];
+        };
+        "Mod+Shift+S" = {
+          _props.hotkey-overlay-title = duxKey "Scratchpad: Move Window";
+          spawn = ["dms" "ipc" "call" "scratchpad" "move" ""];
+        };
+        "Mod+Ctrl+S" = {
+          _props.hotkey-overlay-title = duxKey "Scratchpad: Restore Window";
+          spawn = ["dms" "ipc" "call" "scratchpad" "restore"];
+        };
+
         "Mod+Y" = {
-          _props.hotkey-overlay-title = duxKey "Clipboard Manager";
+          _props.hotkey-overlay-title = duxKey "Clipboard: Open History";
           spawn = ["dms" "ipc" "call" "clipboard" "toggle"];
         };
         "Mod+W" = {
-          _props.hotkey-overlay-title = duxKey "Toggle Wallpapers";
+          _props.hotkey-overlay-title = duxKey "Wallpapers: Toggle";
           spawn = ["dms" "ipc" "call" "dash" "toggle" "wallpaper"];
         };
         "Mod+Shift+Right" = {
-          _props.hotkey-overlay-title = duxKey "Wallpaper Cycle to Next";
+          _props.hotkey-overlay-title = duxKey "Wallpapers: Cycle to Next";
           spawn = ["dms" "ipc" "call" "wallpaper" "next"];
         };
         "Mod+Shift+Left" = {
-          _props.hotkey-overlay-title = duxKey "Wallpaper Cycle to Previous";
+          _props.hotkey-overlay-title = duxKey "Wallpapers: Cycle to Previous";
           spawn = ["dms" "ipc" "call" "wallpaper" "prev"];
         };
         "Mod+X" = {
-          _props.hotkey-overlay-title = duxKey "Powermenu";
+          _props.hotkey-overlay-title = duxKey "System: Open Powermenu";
           spawn = ["dms" "ipc" "call" "powermenu" "toggle"];
         };
         "Mod+Comma" = {
-          _props.hotkey-overlay-title = duxKey "Settings";
+          _props.hotkey-overlay-title = duxKey "System: Open settings";
           spawn = ["dms" "ipc" "call" "settings" "toggle"];
         };
-        "Mod+Shift+Ctrl+L" = {
-          _props.hotkey-overlay-title = duxKey "Lock Screen";
-          spawn = ["dms" "ipc" "call" "lock" "lock"];
-        };
-        "Print" = {spawn = ["dms" "ipc" "call" "niri" "screenshot"];};
-        "Shift+Print" = {spawn = ["dms" "ipc" "call" "niri" "screenshotScreen"];};
-        "Alt+Print" = {spawn = ["dms" "ipc" "call" "niri" "screenshotWindow"];};
+        "Print" = {spawn = ["dms" "screenshot" "region"];};
+        "Shift+Print" = {spawn = ["dms" "screenshot" "full"];};
+        "Alt+Print" = {spawn = ["dms" "screenshot" "window"];};
 
         # media-key
         "XF86AudioRaiseVolume" = {
@@ -99,12 +104,6 @@ in {
       extraWindow-rule = [
         {
           match = [
-            {_props.app-id._raw = ''r#"^dev.duxlabs.shell$"#'';}
-          ];
-          open-floating = true;
-        }
-        {
-          match = [
             {_props.app-id._raw = ''r#"^dev.duxlabs.files$"#'';}
             {_props.app-id._raw = ''r#"^dev.duxlabs.calendar$"#'';}
           ];
@@ -122,6 +121,15 @@ in {
           match = [
             {_props.app-id._raw = ''r#"^dev.duxlabs.shell$"#'';}
             {_props.title._raw = ''r#"^認証$"#'';}
+          ];
+          block-out-from = "screen-capture";
+        }
+      ];
+
+      extraLayer-rule = [
+        {
+          match = [
+            {_props.namespace._raw = ''r#"^dms:clipboard$"#'';}
           ];
           block-out-from = "screen-capture";
         }

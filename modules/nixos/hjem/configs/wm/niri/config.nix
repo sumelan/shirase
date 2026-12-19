@@ -26,11 +26,7 @@ in {
         hide-not-bound = [];
       };
 
-      overview = {
-        zoom = 0.500000;
-        backdrop-color = "#3B4252";
-        workspace-shadow = {color = "#3B4252" + "90";};
-      };
+      overview.zoom = 0.500000;
 
       input = {
         warp-mouse-to-focus = []; # Makes the mouse warp to newly focused windows

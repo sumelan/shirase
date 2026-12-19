@@ -96,9 +96,9 @@
     "type": "git",
     "url": "https://codeberg.org/BANanaD3V/niri-nix",
     "ref": "HEAD",
-    "rev": "46afb55453c413b2722318b45182eeeeb395f12c",
-    "narHash": "sha256-bJ0u0zHoMXmy8ILqK1e/vCx/ej2XyeUdRdZdo7vdkK4=",
-    "lastModified": 1797466263
+    "rev": "e538ca6a78d20ea1edeb9ea6071c9d25606683dd",
+    "narHash": "sha256-Ym7tP/BholqmXEcVMX8f/vJfYgcJJVTHS6pF7sKpAHM=",
+    "lastModified": 1797638685
   },
   "nix-index-database": {
     "type": "github",
