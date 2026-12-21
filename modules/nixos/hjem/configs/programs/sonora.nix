@@ -2,9 +2,11 @@
   inputs,
   config,
   pkgs,
+  customLib,
   ...
 }: let
   inherit (pkgs.lib) mkDefault;
+  inherit (customLib.niri) hotkey;
   sonoraPkg = inputs.sonora.packages.${pkgs.stdenv.hostPlatform.system}.default;
 in {
   hjem.users.sumelan.rum = {
@@ -80,11 +82,41 @@ in {
     };
   };
 
-  custom.fileSystem = {
-    cache.home.directories = [
-      ".cache/sonora"
-      ".local/share/sonora"
-      ".local/state/sonora"
-    ];
+  custom = {
+    wayland.windowManager.niri = {
+      extraBinds = {
+        "Mod+D" = {
+          _props.hotkey-overlay-title = hotkey {
+            color = "#babbf1";
+            name = "  Sonora";
+            desc = "Music Client";
+          };
+          spawn = ["sonora"];
+        };
+      };
+
+      extraWindow-rule = [
+        {
+          match = [
+            {_props.app-id._raw = ''r#"^sonora$"#'';}
+          ];
+          default-column-width._children = [
+            {proportion = 0.800000;}
+          ];
+          default-window-height._children = [
+            {proportion = 0.800000;}
+          ];
+          open-floating = true;
+        }
+      ];
+    };
+
+    fileSystem = {
+      cache.home.directories = [
+        ".cache/sonora"
+        ".local/share/sonora"
+        ".local/state/sonora"
+      ];
+    };
   };
 }
