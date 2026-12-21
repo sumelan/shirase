@@ -43,10 +43,12 @@
     );
 
   nuEnvConfig = let
-    completions =
+    zfs-extern =
       # nu
       ''
-        source /etc/nushell/inshellah.nu
+        source ${
+          import ./zfs-extern.nix {inherit pkgs;}
+        }
       '';
 
     zoxide =
@@ -81,7 +83,7 @@
       ))
       + "\n";
   in
-    pkgs.writeText "nu-env-config" (envAttrs + completions + zoxide + broot);
+    pkgs.writeText "nu-env-config" (envAttrs + zfs-extern + zoxide + broot);
 
   runtimeEnv = let
     inherit
