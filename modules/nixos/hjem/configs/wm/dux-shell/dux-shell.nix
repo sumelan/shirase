@@ -45,7 +45,6 @@ in {
           _props.hotkey-overlay-title = duxKey "Scratchpad: Restore Window";
           spawn = ["dms" "ipc" "call" "scratchpad" "restore"];
         };
-
         "Mod+Y" = {
           _props.hotkey-overlay-title = duxKey "Clipboard: Open History";
           spawn = ["dms" "ipc" "call" "clipboard" "toggle"];
@@ -70,6 +69,11 @@ in {
           _props.hotkey-overlay-title = duxKey "System: Open settings";
           spawn = ["dms" "ipc" "call" "settings" "toggle"];
         };
+        "Mod+A" = {
+          _props.hotkey-overlay-title = duxKey "Plugin: Toggle absPlayer";
+          spawn = ["dms" "ipc" "call" "absPlayer" "toggle"];
+        };
+
         "Print" = {spawn = ["dms" "screenshot" "region"];};
         "Shift+Print" = {spawn = ["dms" "screenshot" "full"];};
         "Alt+Print" = {spawn = ["dms" "screenshot" "window"];};

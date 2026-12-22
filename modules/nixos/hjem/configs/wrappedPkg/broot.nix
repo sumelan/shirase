@@ -7,7 +7,7 @@ in {
         _props.hotkey-overlay-title = hotkey {
           color = "#e5c890";
           name = "󰆚  Broot";
-          desc = "TUI File Manager";
+          desc = "Navigate Directory Trees";
         };
         spawn = ["monstar" "--title" "broot" "-e" "broot"];
       };

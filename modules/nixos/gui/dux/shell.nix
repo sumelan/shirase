@@ -12,9 +12,15 @@
       restartIfChanged = true;
     };
     plugins = {
-      quickCapture.enable = true;
       dankKDEConnect.enable = true;
-      fcitx5Indicator.enable = true;
+      absPlayer.enable = true;
+      quickCapture.enable = true;
     };
   };
+
+  environment.systemPackages = [
+    # absPlayer dependency
+    pkgs.python3
+    pkgs.libsecret
+  ];
 }

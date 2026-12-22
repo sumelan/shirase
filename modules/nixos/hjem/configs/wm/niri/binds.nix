@@ -18,18 +18,7 @@ in {
             };
             spawn = ["monstar" "--working-directory" "/persist/home/sumelan/Projects" "--app-id" "nvim" "-e" "nvim"];
           };
-          "Mod+Escape" = {
-            _props = {
-              hotkey-overlay-title = hotkey {
-                color = "#ef9f76";
-                name = "󰗢  niri";
-                desc = "Toggle Touchpad";
-              };
-              allow-when-locked = true;
-              repeat = false;
-            };
-            spawn = ["niri" "msg" "action" "toggle-touchpad"];
-          };
+
           # window
           "Mod+Backspace" = {
             _props.repeat = false;
@@ -125,6 +114,7 @@ in {
           "Mod+Shift+WheelScrollLeft" = {consume-or-expel-window-left = [];};
 
           # touchpad
+          "Mod+Escape" = {toggle-touchpad = [];};
           "Mod+TouchpadScrollDown" = {focus-workspace-down = [];};
           "Mod+TouchpadScrollUp" = {focus-workspace-up = [];};
           "Mod+TouchpadScrollRight" = {focus-column-right = [];};

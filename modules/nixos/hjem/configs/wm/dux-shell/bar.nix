@@ -318,7 +318,7 @@ _: {
             }
             {
               enabled = true;
-              id = "fcitx5Indicator";
+              id = "absPlayer";
             }
           ];
           clickActionFollowMouse = false;
