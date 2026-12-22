@@ -15,6 +15,7 @@ _: {
     # neovim
     nv = "nvim";
   };
+
   extra = {
     lt = "eza --tree --level=3 --icons";
     tree = "eza --tree";
@@ -30,11 +31,8 @@ _: {
     gf = "git fetch";
     grv = "git remote -v";
     lg = "lazygit";
-
-    # zfs
-    zls = "zfs list -o name,used,compressratio,lused,avail";
-    zsls = "zfs list -t snapshot -S creation -o name,creation,used,written,refer";
   };
+
   nu = {
     ll = "ls -la";
     la = "ls -a";

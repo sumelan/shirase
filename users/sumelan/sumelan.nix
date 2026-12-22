@@ -1,14 +1,8 @@
-{
-  self,
-  pkgs,
-  ...
-}: let
-  inherit (self.packages.${pkgs.stdenv.hostPlatform.system}) nushell;
-in {
+{config, ...}: {
   users.users.sumelan = {
     description = "Su melan";
     isNormalUser = true;
-    shell = nushell;
+    shell = config.programs.nushell.package;
     # create a password with sumelan with:
     # mkpasswd -m sha-512 'PASSWORD' | sudo tee /persist/etc/shadow/sumelan
     initialPassword = "password";
@@ -37,7 +31,7 @@ in {
           user = "root";
           argument = ''
             [User]
-            Session=Niri
+            Session=niri
             SystemAccount=false
             Icon=/var/lib/AccountsService/icons/sumelan
           '';

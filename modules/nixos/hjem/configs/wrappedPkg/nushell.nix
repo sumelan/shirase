@@ -1,10 +1,10 @@
 {
-  self,
   inputs,
+  config,
   pkgs,
   ...
 }: let
-  inherit (self.packages.${pkgs.stdenv.hostPlatform.system}) nushell;
+  nushell = config.programs.nushell.package;
   inshellah = inputs.inshellah.packages.${pkgs.stdenv.hostPlatform.system}.default;
 in {
   system.userActivationScripts = {

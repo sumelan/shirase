@@ -1,9 +1,13 @@
-{pkgs}: let
+{
+  self,
+  pkgs,
+}: let
+  inherit (self.packages.${pkgs.stdenv.hostPlatform.system}) moor;
   runtimeEnv = pkgs.buildEnv {
     name = "bat-runtime-env";
     pathsToLink = ["/bin"];
-    paths = with pkgs; [
-      ov
+    paths = [
+      moor
     ];
   };
 in
@@ -14,8 +18,7 @@ in
     postBuild = ''
       wrapProgram $out/bin/bat \
         --prefix PATH : ${runtimeEnv}/bin \
-        --set BAT_PAGER "ov -F -H3" \
-        --add-flags "--wrap=never" \
+        --set BAT_PAGER "moor" \
         --add-flags "--theme='Catppuccin Frappe'" \
         --add-flags "--style='header,grid,snip'"
     '';

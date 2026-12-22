@@ -3,7 +3,13 @@
   inputs,
   pkgs,
   functions,
-  extraRawConfig ? "",
+  extraAliases ? {},
+  extraRawConfig ?
+  # nu
+  "",
+  extraRawEnv ?
+  # nu
+  "",
   extraRuntimeInputs ? [],
 }: let
   inherit
@@ -14,23 +20,34 @@
     ;
   inherit (functions.print) wrappedConfig;
   inherit (self.packages.${pkgs.stdenv.hostPlatform.system}.starship) starshipConfig;
+
   nuConfig = let
     cfg = builtins.readFile ./config.nu;
     def = (builtins.readFile ./def.nu) + (builtins.readFile ./tack.nu);
     starship = builtins.readFile ./starship.nu;
 
     shellAliases = import ./_aliases.nix {};
-    mergedAliases = shellAliases.basic // shellAliases.extra // shellAliases.nu;
-    aliases = concatStringsSep "\n" (mapAttrsToList (k: v: "alias ${k} = ${v}") mergedAliases);
+    mergedAliases = shellAliases.basic // shellAliases.extra // shellAliases.nu // extraAliases;
+    aliases =
+      # nu
+      ''
+        # ── Aliases ──────────────────────────────────────────────────────────────────────
+      ''
+      + concatStringsSep "\n" (mapAttrsToList (k: v: "alias ${k} = ${v}") mergedAliases)
+      + ''
+
+      '';
 
     nix-your-shell =
       # nu
       ''
+        # ── nix-your-shell ──────────────────────────────────────────────────────────────────────
         source ${
           pkgs.runCommand "nix-your-shell-nushell-config.nu" {} ''
             ${getExe pkgs.nix-your-shell} --nom nu >> "$out"
           ''
         }
+
       '';
   in
     pkgs.writeText "nu-config" (
@@ -38,18 +55,20 @@
       + def
       + starship
       + nix-your-shell
-      + extraRawConfig
       + aliases
+      + extraRawConfig
     );
 
   nuEnvConfig = let
-    zfs-extern =
-      # nu
-      ''
-        source ${
-          import ./zfs-extern.nix {inherit pkgs;}
-        }
-      '';
+    env = {
+      STARSHIP_CONFIG = starshipConfig;
+    };
+
+    envAttrs =
+      (concatStringsSep "\n" (
+        mapAttrsToList (k: v: "$env.${k} = ${builtins.toJSON v}") env
+      ))
+      + "\n";
 
     zoxide =
       # nu
@@ -68,22 +87,13 @@
           pkgs.runCommand "br.nu" {} ''
             # broot >= 1.51 exports `main` instead of `br`.
             # Rename back to `br` to keep `source` working.
-            ${getExe pkgs.broot} --print-shell-function nushell | sed 's/export def --env main/export def --env br/' > $out
+            ${getExe pkgs.broot} --print-shell-function nushell \
+            | sed 's/export def --env main/export def --env br/' > $out
           ''
         }
       '';
-
-    env = {
-      STARSHIP_CONFIG = starshipConfig;
-    };
-
-    envAttrs =
-      (concatStringsSep "\n" (
-        mapAttrsToList (k: v: "$env.${k} = ${builtins.toJSON v}") env
-      ))
-      + "\n";
   in
-    pkgs.writeText "nu-env-config" (envAttrs + zfs-extern + zoxide + broot);
+    pkgs.writeText "nu-env-config" (envAttrs + zoxide + broot + extraRawEnv);
 
   runtimeEnv = let
     inherit
@@ -92,6 +102,7 @@
       broot
       eza
       just
+      moor
       ns
       ripgrep
       starship
@@ -115,13 +126,13 @@
           git
           hl-log-viewer
           lazygit
-          ov
         ])
         ++ [
           bat
           broot
           eza
           just
+          moor
           ns
           ripgrep
           starship
@@ -134,10 +145,12 @@
 
   printPkg = wrappedConfig nuConfig {
     name = "nu-print-config";
+    lang = "nu";
   };
 
   printEnvPkg = wrappedConfig nuEnvConfig {
     name = "nu-print-env";
+    lang = "nu";
   };
 in
   pkgs.symlinkJoin {

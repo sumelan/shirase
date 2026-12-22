@@ -46,3 +46,4 @@ def jhlf [] {
 def jhle [service: string] {
     journalctl -xeu $service -o json -a -p err | hl -L --hide '*' --hide '!MESSAGE'
 }
+

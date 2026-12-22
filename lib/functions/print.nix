@@ -6,17 +6,17 @@
     name,
     lang ? "",
   }: let
-    inherit (self.packages.${pkgs.stdenv.hostPlatform.system}) bat;
+    inherit (self.packages.${pkgs.stdenv.hostPlatform.system}) moor;
     flags =
       if lang == ""
       then ""
-      else "--language ${lang}";
+      else "--lang ${lang}";
   in
     pkgs.writeShellApplication {
       inherit name;
-      runtimeInputs = [bat];
+      runtimeInputs = [moor];
       text = ''
-        bat ${flags} "$@" ${cfg}
+        moor ${flags} ${cfg} "$@"
       '';
     };
 }
