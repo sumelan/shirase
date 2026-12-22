@@ -28,10 +28,10 @@ _: {
       dux-files = {
         servers = [
           {
-            uri = "sftp://sakura/";
+            lastUsedMs = 1797943831010;
             name = "sakura";
             scheme = "sftp";
-            lastUsedMs = 1797507370675;
+            uri = "sftp://sakura/";
           }
         ];
 

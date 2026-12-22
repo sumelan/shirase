@@ -15,8 +15,8 @@ in {
         default = [];
       };
       extraBookmarks = mkOption {
-        inherit (jsonFmt) type;
-        default = {};
+        type = listOf jsonFmt.type;
+        default = [];
       };
     };
   };
@@ -56,55 +56,51 @@ in {
           "dfiles/bookmarks.json" = {
             generator = jsonFmt.generate "bookmarks.json";
             value = {
+              bookmarks =
+                [
+                  {
+                    icon = "";
+                    label = "recent";
+                    path = "recent:///";
+                  }
+                  {
+                    icon = "";
+                    label = "sumelan";
+                    path = "/home/sumelan";
+                  }
+                  {
+                    icon = "";
+                    label = "Documents";
+                    path = "/home/sumelan/Documents";
+                  }
+                  {
+                    icon = "";
+                    label = "Downloads";
+                    path = "/home/sumelan/Downloads";
+                  }
+                  {
+                    icon = "";
+                    label = "Music";
+                    path = "/home/sumelan/Music";
+                  }
+                  {
+                    icon = "";
+                    label = "Pictures";
+                    path = "/home/sumelan/Pictures";
+                  }
+                  {
+                    icon = "";
+                    label = "Videos";
+                    path = "/home/sumelan/Videos";
+                  }
+                  {
+                    icon = "";
+                    label = "trash";
+                    path = "trash:///";
+                  }
+                ]
+                ++ cfg.extraBookmarks;
               version = 2;
-              bookmarks = [
-                {
-                  icon = "";
-                  label = "recent";
-                  path = "recent:///";
-                }
-                {
-                  icon = "";
-                  label = "Documents";
-                  path = "/home/sumelan/Documents";
-                }
-                {
-                  icon = "";
-                  label = "Music";
-                  path = "/home/sumelan/Music";
-                }
-                {
-                  icon = "";
-                  label = "Pictures";
-                  path = "/home/sumelan/Pictures";
-                }
-                {
-                  icon = "";
-                  label = "Screenshots";
-                  path = "/home/sumelan/Pictures/Screenshots";
-                }
-                {
-                  icon = "";
-                  label = "Projects";
-                  path = "/home/sumelan/Projects";
-                }
-                {
-                  icon = "";
-                  label = "Videos";
-                  path = "/home/sumelan/Videos";
-                }
-                {
-                  icon = "";
-                  label = "Downloads";
-                  path = "/home/sumelan/Downloads";
-                }
-                {
-                  icon = "";
-                  label = "trash";
-                  path = "trash:///";
-                }
-                cfg.extraBookmarks
-              ];
             };
           };
 

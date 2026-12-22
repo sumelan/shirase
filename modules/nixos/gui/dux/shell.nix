@@ -23,4 +23,10 @@
     pkgs.python3
     pkgs.libsecret
   ];
+
+  custom.fileSystem = {
+    persist.home.directories = [
+      ".config/audiobookshelf-plugin"
+    ];
+  };
 }

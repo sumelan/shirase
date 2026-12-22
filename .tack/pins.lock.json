@@ -27,18 +27,18 @@
     "type": "github",
     "owner": "duxlabs-dev",
     "repo": "dux-shell",
-    "rev": "f6765ad46d75d228ec0563014bd4cd7e5ad9c87e",
-    "narHash": "sha256-Ag2l+ae2twQw4bmCz/MBZ4bSxKegj9YlWMyUEJ4VQxk=",
-    "lastModified": 1797565738,
+    "rev": "9b8399966ab3a56125fc1da1e0175c5fb624e738",
+    "narHash": "sha256-3u2RU63xyR2FmVEmTK85BCd8iOGtfuHSsKL1UE0EiJ0=",
+    "lastModified": 1797911191,
     "public": true
   },
   "dux-plugin-registry": {
     "type": "github",
     "owner": "duxlabs-dev",
     "repo": "dux-plugin-registry",
-    "rev": "71c229e928203bd261ec643bb90219b71219d997",
-    "narHash": "sha256-NOffzKZ9tK6hyDPQNb5QB1rf8ab/XZxpua5tAZHiBDs=",
-    "lastModified": 1797563814,
+    "rev": "672d7dcb9e5cb623ebd3c0186181082c650882fa",
+    "narHash": "sha256-w+fmuFV3YJ8eU90T6l0UEY2x1A8zSCGo/DD6cSJd1ck=",
+    "lastModified": 1797915485,
     "public": true
   },
   "helium": {
