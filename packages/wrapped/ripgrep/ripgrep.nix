@@ -14,8 +14,8 @@
 in
   pkgs.symlinkJoin {
     name = "rg";
-    paths = with pkgs; [ripgrep];
-    nativeBuildInputs = with pkgs; [makeWrapper];
+    paths = [pkgs.ripgrep];
+    nativeBuildInputs = [pkgs.makeWrapper];
     postBuild = ''
       ln -s ${printPkg}/bin/rg-print-ignorefiles $out/bin/rg-print-ignorefiles
 

@@ -21,22 +21,25 @@
   runtimeEnv = pkgs.buildEnv {
     name = "helix-runtime-env";
     pathsToLink = ["/bin"];
-    paths = with pkgs;
-      [
-        # Nix
-        alejandra
-        nixd
-        # Rust
-        rust-analyzer
-        rustfmt
-        # Python
-        ruff
-        basedpyright
-        # Yaml/json
-        biome
-        yaml-language-server
-        vscode-json-languageserver
-      ]
+    paths =
+      builtins.attrValues {
+        inherit
+          (pkgs)
+          # Nix
+          alejandra
+          nixd
+          # Rust
+          rust-analyzer
+          rustfmt
+          # Python
+          ruff
+          basedpyright
+          # Yaml/json
+          biome
+          yaml-language-server
+          vscode-json-languageserver
+          ;
+      }
       ++ extraRuntimeInputs;
   };
 
@@ -51,8 +54,8 @@
 in
   pkgs.symlinkJoin {
     name = "hx";
-    paths = with pkgs; [helix];
-    nativeBuildInputs = with pkgs; [makeWrapper];
+    paths = [pkgs.helix];
+    nativeBuildInputs = [pkgs.makeWrapper];
     postBuild = ''
       ln -s ${printPkg}/bin/hx-print-config $out/bin/hx-print-config
       ln -s ${printLangPkg}/bin/hx-print-language $out/bin/hx-print-language

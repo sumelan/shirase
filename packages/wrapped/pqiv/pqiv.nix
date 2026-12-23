@@ -24,8 +24,8 @@
 in
   pkgs.symlinkJoin {
     name = "pqiv";
-    paths = with pkgs; [pqiv];
-    nativeBuildInputs = with pkgs; [makeWrapper];
+    paths = [pkgs.pqiv];
+    nativeBuildInputs = [pkgs.makeWrapper];
     postBuild = ''
       ln -s ${printPkg}/bin/pqiv-print-config $out/bin/pqiv-print-config
 

@@ -38,12 +38,15 @@
   runtimeEnv = pkgs.buildEnv {
     name = "broot-runtime-env";
     pathsToLink = ["/bin"];
-    paths = with pkgs;
-      [
-        direnv
-        unar
-        ripdrag
-      ]
+    paths =
+      builtins.attrValues {
+        inherit
+          (pkgs)
+          direnv
+          unar
+          ripdrag
+          ;
+      }
       ++ extraRuntimeInputs;
   };
 
@@ -53,8 +56,8 @@
 in
   pkgs.symlinkJoin {
     name = "broot";
-    paths = with pkgs; [broot];
-    nativeBuildInputs = with pkgs; [makeWrapper];
+    paths = [pkgs.broot];
+    nativeBuildInputs = [pkgs.makeWrapper];
     postBuild = ''
       ln -s ${printPkg}/bin/broot-print-config $out/bin/broot-print-config
 

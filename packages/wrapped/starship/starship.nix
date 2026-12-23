@@ -14,8 +14,8 @@
 in
   pkgs.symlinkJoin {
     name = "starship";
-    paths = with pkgs; [starship];
-    nativeBuildInputs = with pkgs; [makeWrapper];
+    paths = [pkgs.starship];
+    nativeBuildInputs = [pkgs.makeWrapper];
     passthru.starshipConfig = starshipConfig;
     postBuild = ''
       ln -s ${printCfg}/bin/starship-print-config $out/bin/starship-print-config

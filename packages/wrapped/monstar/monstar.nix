@@ -26,8 +26,8 @@
   in
     pkgs.writeText "monstar-wrapped-config" (concatStringsSep "\n" (configLines ++ bindsLines));
 
-  fontDirectories = with pkgs; [
-    nerd-fonts._0xproto
+  fontDirectories = [
+    pkgs.nerd-fonts._0xproto
   ];
 
   runtimeEnv = pkgs.buildEnv {
@@ -48,7 +48,7 @@ in
   pkgs.symlinkJoin {
     name = "monstar";
     paths = [pkg];
-    nativeBuildInputs = with pkgs; [makeWrapper];
+    nativeBuildInputs = [pkgs.makeWrapper];
     postBuild = ''
       ln -s ${printPkg}/bin/monstar-print-config $out/bin/monstar-print-config
 

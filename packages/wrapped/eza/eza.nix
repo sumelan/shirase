@@ -1,8 +1,8 @@
 {pkgs}:
 pkgs.symlinkJoin {
   name = "eza";
-  paths = with pkgs; [eza];
-  nativeBuildInputs = with pkgs; [makeWrapper];
+  paths = [pkgs.eza];
+  nativeBuildInputs = [pkgs.makeWrapper];
   postBuild = ''
     wrapProgram $out/bin/eza \
       --add-flags "--icons" \

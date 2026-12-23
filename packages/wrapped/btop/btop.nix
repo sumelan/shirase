@@ -45,7 +45,7 @@ in
   pkgs.symlinkJoin {
     name = "btop";
     paths = [pkg];
-    nativeBuildInputs = with pkgs; [makeWrapper];
+    nativeBuildInputs = [pkgs.makeWrapper];
     postBuild = ''
       ln -s ${printPkg}/bin/btop-print-config $out/bin/btop-print-config
 

@@ -7,13 +7,10 @@
   runtimeEnv = pkgs.buildEnv {
     name = "just-runtime-env";
     pathsToLink = ["/bin"];
-    paths =
-      (with pkgs; [
-        hyperfine
-      ])
-      ++ [
-        comview
-      ];
+    paths = builtins.attrValues {
+      inherit (pkgs) hyperfine;
+      inherit comview;
+    };
   };
 in
   pkgs.symlinkJoin {

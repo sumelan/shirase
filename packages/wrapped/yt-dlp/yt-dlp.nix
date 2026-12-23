@@ -56,11 +56,11 @@
   runtimeEnv = pkgs.buildEnv {
     name = "ytdlp-runtime-env";
     pathsToLink = ["/bin"];
-    paths = with pkgs;
-      [
-        ffmpeg
-        (python313.withPackages (ps: [ps.mutagen]))
-      ]
+    paths =
+      builtins.attrValues {
+        inherit (pkgs) ffmpeg;
+        mutagen = pkgs.python313.withPackages (ps: [ps.mutagen]);
+      }
       ++ extraRuntimeInputs;
   };
 
@@ -71,8 +71,8 @@
 in
   pkgs.symlinkJoin {
     name = "yt-dlp";
-    paths = with pkgs; [yt-dlp];
-    nativeBuildInputs = with pkgs; [makeWrapper];
+    paths = [pkgs.yt-dlp];
+    nativeBuildInputs = [pkgs.makeWrapper];
     postBuild = ''
       ln -s ${printPkg}/bin/ytdlp-print-config $out/bin/ytdlp-print-config
 

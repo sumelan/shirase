@@ -115,31 +115,42 @@
       name = "nushell-runtime-env";
       pathsToLink = ["/bin"];
       paths =
-        (with pkgs; [
-          # Shell
-          direnv
-          nix-direnv
-          # Command Line
-          fd
-          fzf
-          # Git
-          git
-          hl-log-viewer
-          lazygit
-        ])
-        ++ [
-          bat
-          broot
-          eza
-          just
-          moor
-          ns
-          ripgrep
-          starship
-          yt-dlp
-          comview
-          inshellah
-        ]
+        builtins.attrValues {
+          inherit
+            (pkgs)
+            # Shell
+            direnv
+            nix-direnv
+            # Command Line
+            bonk # mkdir and touch in one
+            dysk # better disk info
+            ets # add timestamp to beginning of each line
+            fd # better find
+            fx # terminal json viewer and processor
+            fzf
+            hl-log-viewer
+            procs # better ps
+            sd # better sed
+            ugrep # grep, with boolean query patterns, e.g. ug --files -e "A" --and "B"
+            # Git
+            git
+            lazygit
+            ;
+          inherit (pkgs.lib.hiPrio pkgs) procps;
+          inherit
+            bat
+            broot
+            eza
+            just
+            moor
+            ns
+            ripgrep
+            starship
+            yt-dlp
+            comview
+            inshellah
+            ;
+        }
         ++ extraRuntimeInputs;
     };
 
@@ -155,8 +166,8 @@
 in
   pkgs.symlinkJoin {
     name = "nu";
-    paths = with pkgs; [nushell];
-    nativeBuildInputs = with pkgs; [makeWrapper];
+    paths = [pkgs.nushell];
+    nativeBuildInputs = [pkgs.makeWrapper];
     postBuild = ''
       ln -s ${printPkg}/bin/nu-print-config $out/bin/nu-print-config
       ln -s ${printEnvPkg}/bin/nu-print-env $out/bin/nu-print-env

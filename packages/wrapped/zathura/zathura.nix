@@ -48,8 +48,8 @@
 in
   pkgs.symlinkJoin {
     name = "zathura";
-    paths = with pkgs; [zathura];
-    nativeBuildInputs = with pkgs; [makeWrapper];
+    paths = [pkgs.zathura];
+    nativeBuildInputs = [pkgs.makeWrapper];
     postBuild = ''
       ln -s ${printPkg}/bin/zathura-print-config $out/bin/zathura-print-config
 

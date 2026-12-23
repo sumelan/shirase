@@ -1,10 +1,16 @@
-{pkgs, ...}: let
+{
+  config,
+  pkgs,
+  ...
+}: let
   mkZfs = device: {
     inherit device;
     fsType = "zfs";
     neededForBoot = true;
   };
 in {
+  environment.systemPackages = [pkgs.httm];
+
   boot = {
     kernelModules = ["zfs"];
     supportedFilesystems = ["zfs"];
@@ -39,6 +45,17 @@ in {
   systemd.services = {
     # https://github.com/openzfs/zfs/issues/10891
     systemd-udev-settle.enable = false;
+  };
+
+  # FIXME: remove this service after the fix merged
+  # https://github.com/openzfs/zfs/pull/20210
+  systemd.services.zfs-snapdir-fix = {
+    wantedBy = ["multi-user.target"];
+    after = ["local-fs.target"];
+    serviceConfig = {
+      Type = "oneshot";
+      ExecStart = "${config.boot.zfs.package}/bin/mount.zfs -s -o remount zroot/persist /persist";
+    };
   };
 
   services.sanoid = {

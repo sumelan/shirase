@@ -13,8 +13,8 @@
 in
   pkgs.symlinkJoin {
     name = "bat";
-    paths = with pkgs; [bat];
-    nativeBuildInputs = with pkgs; [makeWrapper];
+    paths = [pkgs.bat];
+    nativeBuildInputs = [pkgs.makeWrapper];
     postBuild = ''
       wrapProgram $out/bin/bat \
         --prefix PATH : ${runtimeEnv}/bin \
