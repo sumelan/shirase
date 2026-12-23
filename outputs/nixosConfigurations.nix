@@ -5,9 +5,11 @@
 }: let
   linux = mkNixos "x86_64-linux" "nixos";
 
-  mkNixos = system: cls: hostname: {modules ? []}: let
+  mkNixos = system: cls: hostname: {
+    modules ? [],
+  }: let
     customLib = import ../lib/custom/custom.nix {};
-    functions = import ../lib/functions/functions.nix {inherit self pkgs;};
+    functions = import ../lib/functions/functions.nix {inherit pkgs;};
     inherit (functions.import) tree;
 
     pkgs = import inputs.nixpkgs {

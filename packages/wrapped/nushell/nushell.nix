@@ -70,16 +70,6 @@
       ))
       + "\n";
 
-    zoxide =
-      # nu
-      ''
-        source ${
-          pkgs.runCommand "zoxide.nu" {} ''
-            ${getExe pkgs.zoxide} init nushell >> "$out"
-          ''
-        }
-      '';
-
     broot =
       # nu
       ''
@@ -92,22 +82,20 @@
           ''
         }
       '';
+
+    zoxide =
+      # nu
+      ''
+        source ${
+          pkgs.runCommand "zoxide.nu" {} ''
+            ${getExe pkgs.zoxide} init nushell >> "$out"
+          ''
+        }
+      '';
   in
-    pkgs.writeText "nu-env-config" (envAttrs + zoxide + broot + extraRawEnv);
+    pkgs.writeText "nu-env-config" (envAttrs + broot + zoxide + extraRawEnv);
 
   runtimeEnv = let
-    inherit
-      (self.packages.${pkgs.stdenv.hostPlatform.system})
-      bat
-      broot
-      eza
-      just
-      moor
-      ns
-      ripgrep
-      starship
-      yt-dlp
-      ;
     comview = inputs.comview.packages.${pkgs.stdenv.hostPlatform.system}.default;
     inshellah = inputs.inshellah.packages.${pkgs.stdenv.hostPlatform.system}.default;
   in
@@ -127,7 +115,6 @@
             ets # add timestamp to beginning of each line
             fd # better find
             fx # terminal json viewer and processor
-            fzf
             hl-log-viewer
             procs # better ps
             sd # better sed
@@ -138,15 +125,6 @@
             ;
           inherit (pkgs.lib.hiPrio pkgs) procps;
           inherit
-            bat
-            broot
-            eza
-            just
-            moor
-            ns
-            ripgrep
-            starship
-            yt-dlp
             comview
             inshellah
             ;

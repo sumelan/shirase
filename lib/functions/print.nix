@@ -1,12 +1,8 @@
-{
-  self,
-  pkgs,
-}: {
+{pkgs}: {
   wrappedConfig = cfg: {
     name,
     lang ? "",
   }: let
-    inherit (self.packages.${pkgs.stdenv.hostPlatform.system}) moor;
     flags =
       if lang == ""
       then ""
@@ -14,7 +10,7 @@
   in
     pkgs.writeShellApplication {
       inherit name;
-      runtimeInputs = [moor];
+      runtimeInputs = [pkgs.moor];
       text = ''
         moor ${flags} ${cfg} "$@"
       '';

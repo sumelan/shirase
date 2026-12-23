@@ -1,4 +1,8 @@
-{config, ...}: let
+{
+  config,
+  pkgs,
+  ...
+}: let
   histFile = "/persist${config.hjem.users.sumelan.xdg.data.directory}/bash/.bash_history";
 in {
   programs.bash = {
@@ -8,7 +12,9 @@ in {
       ehistory = "nvim ${histFile}";
     };
 
-    interactiveShellInit =
+    interactiveShellInit = let
+      flags = "--cmd cd";
+    in
       # sh
       ''
         HISTFILE=${histFile}
@@ -33,10 +39,17 @@ in {
         # set starting cursor to blinking beam
         # echo -e -n "\x1b[\x35 q"
         _set_beam_cursor
+
+        eval "$(${pkgs.lib.getExe pkgs.zoxide} init bash ${flags} )"
       '';
   };
 
   custom.fileSystem = {
-    persist.home.directories = [".local/share/bash"];
+    persist.home.directories = [
+      ".local/share/bash"
+    ];
+    cache.home.directories = [
+      ".local/share/zoxide"
+    ];
   };
 }

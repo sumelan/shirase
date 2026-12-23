@@ -50,7 +50,7 @@ in
   forLinux (
     system: let
       pkgs = nixpkgsFor.${system};
-      functions = import ../lib/functions/functions.nix {inherit self pkgs;};
+      functions = import ../lib/functions/functions.nix {inherit pkgs;};
 
       nvimPkg = pkg:
         pkgs.callPackage ../packages/nvim/${pkg}.nix;
@@ -63,14 +63,10 @@ in
 
       ns = shellPkg "ns" {inherit pkgs;};
 
-      bat = wrappedPkg "bat" {inherit self pkgs;};
       broot = wrappedPkg "broot" {inherit pkgs functions;};
       btop = wrappedPkg "btop" {inherit pkgs functions;};
-      eza = wrappedPkg "eza" {inherit pkgs;};
       helix = wrappedPkg "helix" {inherit pkgs functions;};
-      just = wrappedPkg "just" {inherit inputs pkgs;};
       monstar = wrappedPkg "monstar" {inherit self inputs pkgs functions;};
-      moor = wrappedPkg "moor" {inherit pkgs;};
       nushell = wrappedPkg "nushell" {inherit self inputs pkgs functions;};
       pqiv = wrappedPkg "pqiv" {inherit pkgs functions;};
       ripgrep = wrappedPkg "ripgrep" {inherit pkgs functions;};

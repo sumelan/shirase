@@ -5,8 +5,8 @@
   ...
 }: let
   nushell = self.packages.${pkgs.stdenv.hostPlatform.system}.nushell.override {
-    # zfs
     extraAliases = {
+      # zfs list
       zls = "zfs list -o name,used,compressratio,lused,avail";
       zsls = "zfs list -t snapshot -S creation -o name,creation,used,written,refer";
     };
@@ -14,6 +14,7 @@
       # nu
       ''
         source ${
+          # zfs extern
           import ./_zfs-extern.nix {inherit pkgs;}
         }
       '';
