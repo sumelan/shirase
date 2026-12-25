@@ -14,6 +14,24 @@ in {
           withBDplus = true;
         };
       };
+
+      # TODO: remove once nixpkgs stops applying the A26 patch
+      handbrake = prev.handbrake.overrideAttrs (old: let
+        ffmpeg = old.passthru.ffmpeg-hb.overrideAttrs (f: {
+          patches =
+            builtins.filter
+            (p: !prev.lib.hasInfix "/A26-" (toString p))
+            f.patches;
+        });
+      in {
+        buildInputs =
+          map
+          (p:
+            if p == old.passthru.ffmpeg-hb
+            then ffmpeg
+            else p)
+          old.buildInputs;
+      });
     })
   ];
 

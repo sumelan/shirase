@@ -15,6 +15,26 @@
     pkgs = import inputs.nixpkgs {
       inherit system;
       config.allowUnfree = true;
+      overlays = [
+        (_final: prev: {
+          # TODO: remove once python314.doc builds upstream
+          # only changes passthru, so Python itself isn't rebuilt
+          python314 = prev.python314.overrideAttrs (old: {
+            passthru =
+              old.passthru
+              // {
+                doc = old.passthru.doc.overrideAttrs (doc: {
+                  postPatch =
+                    (doc.postPatch or "")
+                    + ''
+                      substituteInPlace Doc/conf.py \
+                        --replace-fail '"tools/static/search_scorer.js"' '"Doc/tools/static/search_scorer.js"'
+                    '';
+                });
+              };
+          });
+        })
+      ];
     };
 
     specialArgs = {

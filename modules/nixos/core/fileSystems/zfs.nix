@@ -33,7 +33,7 @@ in {
     trim.enable = true;
   };
 
-  # INFO: zfs datasets are created via install.sh
+  # zfs datasets are created via install.sh
   fileSystems = {
     "/" = mkZfs "zroot/root";
     "/nix" = mkZfs "zroot/nix";
@@ -47,7 +47,7 @@ in {
     systemd-udev-settle.enable = false;
   };
 
-  # FIXME: remove this service after the fix merged
+  # TODO: remove this service once bellow fix merged
   # https://github.com/openzfs/zfs/pull/20210
   systemd.services.zfs-snapdir-fix = {
     wantedBy = ["multi-user.target"];

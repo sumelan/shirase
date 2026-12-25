@@ -23,25 +23,28 @@
             # use latest broot
             broot = prev.broot.overrideAttrs (finalAttrs: old: {
               version = "1.63.0";
-
               src = prev.fetchFromGitHub {
                 owner = "Canop";
                 repo = "broot";
                 tag = "v${finalAttrs.version}";
                 hash = "sha256-2fwZV2dxcsSon8jBEKSTXbYlsio4Zz1/JahfYwK2CDE=";
               };
-
               cargoDeps = prev.rustPlatform.fetchCargoVendor {
                 inherit (finalAttrs) src;
                 hash = "sha256-s9RsLVDBgnzlkUSKhCjXoqWBNuwzunh/hpHVtE1koG0=";
               };
-
               checkFlags =
                 (old.checkFlags or [])
                 ++ [
                   "--skip=verb::execution_builder_tests::tilde_tokens"
                 ];
             });
+
+            # TODO: remove once NixOS/nixpkgs#607173 is fixed
+            # https://github.com/NixOS/nixpkgs/issues/607173
+            gnustep-base = prev.gnustep-base.override {
+              clangStdenv = prev.llvmPackages_21.stdenv;
+            };
           })
         ];
       }
