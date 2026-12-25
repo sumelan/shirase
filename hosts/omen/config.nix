@@ -33,22 +33,41 @@ _: {
             scheme = "sftp";
             uri = "sftp://sakura/";
           }
+          {
+            lastUsedMs = 1798110253947;
+            name = "kobo";
+            scheme = "sftp";
+            uri = "sftp://kobo/";
+          }
         ];
 
         extraBookmarks = [
           {
             icon = "";
-            label = "media";
+            label = "sakura-media";
             path = "/run/user/1000/gvfs/sftp:host=sakura/media/WD4T";
+          }
+          {
+            icon = "";
+            label = "kobo-books";
+            path = "/run/user/1000/gvfs/sftp:host=kobo/mnt/onboard/.books";
           }
         ];
       };
 
-      ssh.extraConfig = ''
-        Host syncoid
-          HostName 192.168.68.62
-          Port 22
-      '';
+      ssh.extraConfig =
+        ''
+          Host syncoid
+            HostName 192.168.68.62
+            Port 22
+        ''
+        + ''
+          Host kobo
+            HostName 192.168.68.53
+            User root
+            Port 2222
+            IdentityFile ~/.ssh/kobo_ssh_ed25519
+        '';
 
       btop.cudaSupport = true;
     };

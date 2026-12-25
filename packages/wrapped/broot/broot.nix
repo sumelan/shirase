@@ -2,6 +2,7 @@
   pkgs,
   functions,
   extraConfig ? {},
+  extraVerbs ? [],
   extraRuntimeInputs ? [],
 }: let
   inherit (pkgs.lib) getExe recursiveUpdate;
@@ -13,7 +14,7 @@
 
     cfg = attrsList [
       (import ./_config.nix {inherit pkgs;})
-      (import ./_verbs.nix {})
+      (import ./_verbs.nix {inherit extraVerbs;})
     ];
 
     toBrootConfig = pkgs.symlinkJoin {
@@ -43,8 +44,8 @@
         inherit
           (pkgs)
           direnv
-          unar
           ripdrag
+          unar
           ;
       }
       ++ extraRuntimeInputs;

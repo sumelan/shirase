@@ -25,6 +25,7 @@ in {
         "/home"
         "/lib64"
         "/nix"
+        "/nix/store"
         "/proc"
         "/root"
         "/run"

@@ -119,14 +119,14 @@ in {
               sum = "never";
             };
           };
-          verbs = [
-            {
-              invocation = "zsnap";
-              key = "ctrl-z";
-              internal = "focus /persist/.zfs/snapshot";
-            }
-          ];
         };
+        extraVerbs = [
+          {
+            invocation = "zsnap";
+            key = "ctrl-z";
+            internal = "focus /persist/.zfs/snapshot";
+          }
+        ];
       };
     };
 

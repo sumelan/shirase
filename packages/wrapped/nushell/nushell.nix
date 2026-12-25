@@ -4,12 +4,8 @@
   pkgs,
   functions,
   extraAliases ? {},
-  extraRawConfig ?
-  # nu
-  "",
-  extraRawEnv ?
-  # nu
-  "",
+  extraRawConfig ? "",
+  extraRawEnv ? "",
   extraRuntimeInputs ? [],
 }: let
   inherit
@@ -150,9 +146,16 @@ in
       ln -s ${printPkg}/bin/nu-print-config $out/bin/nu-print-config
       ln -s ${printEnvPkg}/bin/nu-print-env $out/bin/nu-print-env
 
-      check=$($out/bin/nu -c "nu-check --debug ${nuConfig}")
-      if ''${check}; then
-        echo "✓ config is valid"
+      cfgCheck=$($out/bin/nu -c "nu-check --debug ${nuConfig}")
+      if ''${cfgCheck}; then
+        echo "✓ nu-config is valid"
+      else
+        exit 1
+      fi
+
+      envCheck=$($out/bin/nu -c "nu-check --debug ${nuEnvConfig}")
+      if ''${envCheck}; then
+        echo "✓ nu-env-config is valid"
       else
         exit 1
       fi
