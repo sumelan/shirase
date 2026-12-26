@@ -28,18 +28,18 @@
     "type": "github",
     "owner": "duxlabs-dev",
     "repo": "dux-shell",
-    "rev": "e271aaf4a72891060748f6c77f2cb166c941973e",
-    "narHash": "sha256-pu0Ku8sRCfctGhrkvZvR/E5imTV5bD6T5j1FBT04+PY=",
-    "lastModified": 1798184622,
+    "rev": "b85a16b8de7610ca1c3cbda55cf02d25968b96d9",
+    "narHash": "sha256-x1PeiJf+PXU3J3qHzxOD0sm9LOyCXR9qAN3clJXoG4A=",
+    "lastModified": 1798253824,
     "public": true
   },
   "dux-plugin-registry": {
     "type": "github",
     "owner": "duxlabs-dev",
     "repo": "dux-plugin-registry",
-    "rev": "e95262d1898768bd1582d1590839a1e9b5d3e836",
-    "narHash": "sha256-QQhWjc2faA6CeG8EJCDEzzj6nNbqxU5752a8zDoQ2/s=",
-    "lastModified": 1798171223,
+    "rev": "8ec3f228c914851592affa1fe5ab9fdba6a854c8",
+    "narHash": "sha256-RDqgVdIHXNZpR2+lgG8CKVhLe3VuCr+HQdAQse/ZrY0=",
+    "lastModified": 1798257405,
     "public": true
   },
   "helium": {
@@ -99,18 +99,18 @@
     "type": "github",
     "owner": "manic-systems",
     "repo": "nib",
-    "rev": "1a00aff4d1b8b0a2ebda30162d1a2ffb16e80a37",
-    "narHash": "sha256-5op2c2V01yvRsCn0zWJ7AyxIHU/we0DLb377DOf/vqY=",
-    "lastModified": 1798206043,
+    "rev": "eec2dd943d4b9947e756039e24430fb1cf78ce7b",
+    "narHash": "sha256-tGomybefI71jWrPdB3GDR/4Kn6WxzZYhQE2jd+xkXpc=",
+    "lastModified": 1798282473,
     "public": true
   },
   "niri-nix": {
     "type": "git",
     "url": "https://codeberg.org/BANanaD3V/niri-nix",
     "ref": "HEAD",
-    "rev": "18ab4c5796cf8b8df9f4cd84307613400504cbb0",
-    "narHash": "sha256-QBVNS1q3fHrr1TDWLIYWgvJ+9f7ppE+RpyNZx4/NfWs=",
-    "lastModified": 1798157354
+    "rev": "d46ef08cd04d7af228b7350190e3b42c364c515c",
+    "narHash": "sha256-SAcykzKf0WqANDPrtJeIcd4Gs1nRug94O7YvM/X/tAk=",
+    "lastModified": 1798243395
   },
   "nix-index-database": {
     "type": "github",
@@ -143,9 +143,9 @@
     "type": "github",
     "owner": "notashelf",
     "repo": "nvf",
-    "rev": "4c963ff4b6daef0ea57fe6a2e10ebc9e5b07e9d6",
-    "narHash": "sha256-FLakDeFqDwIC3eVns09p7IZgRsb3RhBaRRDr1aXnC/s=",
-    "lastModified": 1797563930,
+    "rev": "eddbe3036b445226e258c069a79312fe4635b6f6",
+    "narHash": "sha256-/PgaLvJ+pQE1vzpFeGuCKaWp3Q4vJSiclBrtifpPiHc=",
+    "lastModified": 1798203465,
     "public": true
   },
   "preservation": {
@@ -169,9 +169,9 @@
     "type": "github",
     "owner": "frost-1256",
     "repo": "sweet-ime",
-    "rev": "cb1a31c5ac9a3cb51b38e3918d09bf7d4b9970aa",
-    "narHash": "sha256-gMOUTa3/Yy5RtYL/ojGJtRo7CO91SrJQWL9pDheu7ic=",
-    "lastModified": 1798031886,
+    "rev": "b6a410b656ffa478351b89fa655f43a5f0185e44",
+    "narHash": "sha256-1wo4C41kHu6C+aOK9O7+VTOanqhvCrBrQD446BxZYhI=",
+    "lastModified": 1798215225,
     "public": true
   }
 }
