@@ -75,3 +75,6 @@ url = "gh:sonorahq/sonora"
 
 [inputs.sweet-ime]
 url = "gh:frost-1256/sweet-ime"
+
+[inputs.nib]
+url = "github:manic-systems/nib"

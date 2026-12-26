@@ -2,14 +2,12 @@
   inputs,
   pkgs,
   functions,
-  hostName ? "omen",
-  flake ? null,
 }: let
   inherit (functions.import) tree;
   mkNvf = modules:
     (inputs.nvf.lib.neovimConfiguration {
       inherit pkgs modules;
-      extraSpecialArgs = {inherit flake hostName;};
+      extraSpecialArgs = {inherit inputs;};
     }).neovim;
 
   full = [

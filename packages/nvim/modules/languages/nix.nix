@@ -1,42 +1,29 @@
 {
+  inputs,
   pkgs,
-  hostName,
-  flake,
   ...
-}: {
+}: let
+  inherit (pkgs.lib) getExe';
+  nib = inputs.nib.packages.${pkgs.stdenv.hostPlatform.system}.default;
+in {
   vim = {
     languages.nix = {
       enable = true;
-      extraDiagnostics = {
-        enable = true;
-        types = ["deadnix" "statix"];
-      };
+      treesitter.enable = true;
+      lsp.enable = false; # disables nil
+      extraDiagnostics.enable = false; # disables statix + deadnix
       format = {
         enable = true;
         type = ["alejandra"];
       };
-      lsp.servers = ["nixd"];
     };
 
-    lsp.servers.nixd = pkgs.lib.mkIf (flake != null) {
-      settings.nixd = let
-        inputs =
-          # nix
-          ''(removeAttrs (import "${flake}/.tack") ["__functor" "_meta" "_patched"])'';
-
-        myFlake =
-          # nix
-          ''(builtins.getFlake "${flake}")'';
-      in {
-        nixpkgs.expr =
-          # nix
-          ''import ${inputs}.nixpkgs { }'';
-        options = {
-          nixos.expr =
-            # nix
-            ''${myFlake}.nixosConfigurations.${hostName}.options'';
-        };
-      };
+    lsp.servers.nib = {
+      cmd = [(getExe' nib "nib") "lsp"];
+      filetypes = ["nix"];
+      root_markers = [".nib.toml" "flake.nix" ".git"];
+      # optional
+      settings.nib.configuration.lint.ignore = ["unused-with"];
     };
   };
 }

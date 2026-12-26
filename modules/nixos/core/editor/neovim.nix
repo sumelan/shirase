@@ -1,6 +1,5 @@
 {
   self,
-  config,
   pkgs,
   ...
 }: let
@@ -9,12 +8,8 @@
 in {
   environment = {
     systemPackages = builtins.attrValues {
+      inherit nvim;
       inherit (pkgs) wl-clipboard-rs;
-
-      nvim = nvim.override {
-        flake = "/persist/home/sumelan/Projects/shirase";
-        inherit (config.networking) hostName;
-      };
     };
 
     sessionVariables = {

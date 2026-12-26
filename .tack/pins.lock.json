@@ -7,6 +7,7 @@
     "inshellah": "github:manic-systems/inshellah",
     "kobodl": "github:sumelan/kobo-book-downloader/jp",
     "monstar": "github:rockorager/monstar",
+    "nib": "github:manic-systems/nib",
     "niri-nix": "git+https://codeberg.org/BANanaD3V/niri-nix",
     "nix-index-database": "github:nix-community/nix-index-database",
     "nix-secrets": "github:unnamed-systems/nix-secrets",
@@ -93,6 +94,15 @@
     "rev": "97e7472b6752ff55a714eda37e501afc93ce0d58",
     "narHash": "sha256-nw7yRkyDbLM2iMdev9bd1arC2wUWcZSbNnjq79sJJLM=",
     "lastModified": 1791028546
+  },
+  "nib": {
+    "type": "github",
+    "owner": "manic-systems",
+    "repo": "nib",
+    "rev": "1a00aff4d1b8b0a2ebda30162d1a2ffb16e80a37",
+    "narHash": "sha256-5op2c2V01yvRsCn0zWJ7AyxIHU/we0DLb377DOf/vqY=",
+    "lastModified": 1798206043,
+    "public": true
   },
   "niri-nix": {
     "type": "git",
