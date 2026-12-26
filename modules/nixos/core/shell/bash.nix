@@ -41,6 +41,10 @@ in {
         _set_beam_cursor
 
         eval "$(${pkgs.lib.getExe pkgs.zoxide} init bash ${flags} )"
+
+        if [[ :$SHELLOPTS: =~ :(vi|emacs): ]]; then
+          eval "$(${pkgs.lib.getExe pkgs.fzf} --bash)"
+        fi
       '';
   };
 

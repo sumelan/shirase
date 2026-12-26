@@ -72,7 +72,6 @@ in
       monstar = wrappedPkg "monstar" {inherit self inputs pkgs functions;};
       nushell = wrappedPkg "nushell" {inherit self inputs pkgs functions;};
       pqiv = wrappedPkg "pqiv" {inherit pkgs functions;};
-      ripgrep = wrappedPkg "ripgrep" {inherit pkgs functions;};
       starship = wrappedPkg "starship" {inherit pkgs functions;};
       yt-dlp = wrappedPkg "yt-dlp" {inherit pkgs functions;};
       zathura = wrappedPkg "zathura" {inherit pkgs functions;};

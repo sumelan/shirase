@@ -102,24 +102,23 @@
         builtins.attrValues {
           inherit
             (pkgs)
-            # Shell
+            # direnv
             direnv
             nix-direnv
             # Command Line
             bonk # mkdir and touch in one
+            fzf
             dysk # better disk info
             ets # add timestamp to beginning of each line
             fd # better find
             fx # terminal json viewer and processor
             hl-log-viewer
-            procs # better ps
             sd # better sed
             ugrep # grep, with boolean query patterns, e.g. ug --files -e "A" --and "B"
             # Git
             git
             lazygit
             ;
-          inherit (pkgs.lib.hiPrio pkgs) procps;
           inherit
             comview
             inshellah

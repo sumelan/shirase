@@ -8,7 +8,6 @@
     (self.packages.${pkgs.stdenv.hostPlatform.system})
     broot
     ns
-    ripgrep
     starship
     yt-dlp
     ;
@@ -86,6 +85,32 @@
       description = "Wrapped moor package";
     };
   };
+
+  ripgrep = let
+    ignoreFiles = pkgs.writeText "rg-ignore" ''
+      .envrc
+      .direnv
+      .devenv
+      .ignore
+      *.lock
+      generated.nix
+      generated.json
+    '';
+  in
+    pkgs.symlinkJoin {
+      name = "rg";
+      paths = [pkgs.ripgrep];
+      nativeBuildInputs = [pkgs.makeWrapper];
+      postBuild = ''
+        wrapProgram $out/bin/rg \
+          --add-flags "--smart-case" \
+          --add-flags "--ignore-file ${ignoreFiles}"
+      '';
+      meta = {
+        mainProgram = "rg";
+        description = "Wrapped ripgrep package";
+      };
+    };
 in {
   environment = {
     systemPackages = builtins.attrValues {
