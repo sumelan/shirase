@@ -13,20 +13,7 @@
     };
     plugins = {
       dankKDEConnect.enable = true;
-      absPlayer.enable = true;
       quickCapture.enable = true;
     };
-  };
-
-  environment.systemPackages = [
-    # absPlayer dependency
-    pkgs.python3
-    pkgs.libsecret
-  ];
-
-  custom.fileSystem = {
-    persist.home.directories = [
-      ".config/audiobookshelf-plugin"
-    ];
   };
 }

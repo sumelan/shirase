@@ -28,9 +28,9 @@
       # nu
       ''
         # ── Aliases ──────────────────────────────────────────────────────────────────────
-      ''
-      + concatStringsSep "\n" (mapAttrsToList (k: v: "alias ${k} = ${v}") mergedAliases)
-      + ''
+        ${concatStringsSep "\n" (
+          mapAttrsToList (k: v: "alias ${k} = ${v}") mergedAliases
+        )}
 
       '';
 

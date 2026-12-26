@@ -25,7 +25,7 @@ _: {
           island = true;
           islandCompactThickness = 38;
           islandDashTabs = false;
-          islandFloating = true;
+          islandFloating = false;
           islandHighContrast = false;
           islandHomeLayout = [
             {
@@ -74,6 +74,7 @@ _: {
           islandMediaScrollLyrics = true;
           islandNotch = false;
           islandNotificationPopups = false;
+          islandOuterGap = 4;
           islandPalette = "default";
           islandPlacement = "edge";
           islandRouteLauncher = "follow";
@@ -318,7 +319,7 @@ _: {
             }
             {
               enabled = true;
-              id = "absPlayer";
+              id = "dankKDEConnect";
             }
           ];
           clickActionFollowMouse = false;

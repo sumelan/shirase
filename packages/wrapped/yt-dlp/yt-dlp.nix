@@ -40,7 +40,7 @@
         (mapAttrsToList (
           name: value:
             if isList value
-            then (map (singleOption name) value)
+            then map (singleOption name) value
             else [(singleOption name value)]
         ))
         builtins.concatLists
@@ -65,7 +65,7 @@
   };
 
   printPkg = wrappedConfig ytdlpConfig {
-    name = "ytdlp-print-config";
+    name = "yt-dlp-print-config";
     lang = "ini";
   };
 in
@@ -74,7 +74,7 @@ in
     paths = [pkgs.yt-dlp];
     nativeBuildInputs = [pkgs.makeWrapper];
     postBuild = ''
-      ln -s ${printPkg}/bin/ytdlp-print-config $out/bin/ytdlp-print-config
+      ln -s ${printPkg}/bin/yt-dlp-print-config $out/bin/yt-dlp-print-config
 
       rm -f $out/bin/.yt-dlp-wrapped
 

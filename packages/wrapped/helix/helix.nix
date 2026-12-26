@@ -1,4 +1,5 @@
 {
+  inputs,
   pkgs,
   functions,
   extraConfig ? {},
@@ -18,30 +19,33 @@
   in
     pkgs.writers.writeTOML "helix-languages" (recursiveUpdate lang extraLang);
 
-  runtimeEnv = pkgs.buildEnv {
-    name = "helix-runtime-env";
-    pathsToLink = ["/bin"];
-    paths =
-      builtins.attrValues {
-        inherit
-          (pkgs)
-          # Nix
-          alejandra
-          nixd
-          # Rust
-          rust-analyzer
-          rustfmt
-          # Python
-          ruff
-          basedpyright
-          # Yaml/json
-          biome
-          yaml-language-server
-          vscode-json-languageserver
-          ;
-      }
-      ++ extraRuntimeInputs;
-  };
+  runtimeEnv = let
+    nib = inputs.nib.packages.${pkgs.stdenv.hostPlatform.system}.default;
+  in
+    pkgs.buildEnv {
+      name = "helix-runtime-env";
+      pathsToLink = ["/bin"];
+      paths =
+        builtins.attrValues {
+          inherit
+            (pkgs)
+            # Nix
+            alejandra
+            # Rust
+            rust-analyzer
+            rustfmt
+            # Python
+            ruff
+            basedpyright
+            # Yaml/json
+            biome
+            yaml-language-server
+            vscode-json-languageserver
+            ;
+          inherit nib;
+        }
+        ++ extraRuntimeInputs;
+    };
 
   printPkg = wrappedConfig helixConfig {
     name = "hx-print-config";

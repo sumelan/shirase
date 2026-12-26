@@ -68,7 +68,7 @@ in
 
       broot = wrappedPkg "broot" {inherit pkgs functions;};
       btop = wrappedPkg "btop" {inherit pkgs functions;};
-      helix = wrappedPkg "helix" {inherit pkgs functions;};
+      helix = wrappedPkg "helix" {inherit inputs pkgs functions;};
       monstar = wrappedPkg "monstar" {inherit self inputs pkgs functions;};
       nushell = wrappedPkg "nushell" {inherit self inputs pkgs functions;};
       pqiv = wrappedPkg "pqiv" {inherit pkgs functions;};

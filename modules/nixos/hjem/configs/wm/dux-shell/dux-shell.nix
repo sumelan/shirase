@@ -69,10 +69,6 @@ in {
           _props.hotkey-overlay-title = duxKey "System: Open settings";
           spawn = ["dms" "ipc" "call" "settings" "toggle"];
         };
-        "Mod+A" = {
-          _props.hotkey-overlay-title = duxKey "Plugin: Toggle absPlayer";
-          spawn = ["dms" "ipc" "call" "absPlayer" "toggle"];
-        };
 
         "Print" = {spawn = ["dms" "screenshot" "region"];};
         "Shift+Print" = {spawn = ["dms" "screenshot" "full"];};

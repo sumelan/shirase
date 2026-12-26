@@ -6,6 +6,7 @@
 }: let
   inherit (pkgs.lib) genAttrs;
   inherit (customLib.niri) hotkey;
+  helium = inputs.helium.packages.${pkgs.stdenv.hostPlatform.system}.default;
 in {
   programs.chromium = {
     enable = true;
@@ -38,16 +39,14 @@ in {
   };
 
   hjem.users.sumelan = {
-    packages = [
-      inputs.helium.packages.${pkgs.stdenv.hostPlatform.system}.default
-    ];
+    packages = [helium];
 
     # Add widevine support, inspired from this comment:
     # https://github.com/imputnet/helium/issues/116#issuecomment-3668370766
     xdg = {
-      #   config.files."net.imput.helium/WidevineCdm/latest-component-updated-widevine-cdm".text = ''
-      #     {"Path":"${pkgs.widevine-cdm}/share/google/chrome/WidevineCdm"}
-      #   '';
+      config.files."net.imput.helium/WidevineCdm/latest-component-updated-widevine-cdm".text = ''
+        {"Path":"${pkgs.widevine-cdm}/share/google/chrome/WidevineCdm"}
+      '';
 
       mime-apps = let
         handlers = [
@@ -105,10 +104,10 @@ in {
             {_props.title._raw = ''r#"^ピクチャー イン ピクチャー$"#'';}
           ];
           default-column-width._children = [
-            {proportion = 0.450000;}
+            {proportion = 0.250000;}
           ];
           default-window-height._children = [
-            {proportion = 0.450000;}
+            {proportion = 0.250000;}
           ];
           open-floating = true;
           opacity = 1.000000;

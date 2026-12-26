@@ -2,6 +2,7 @@ _: {
   language = [
     {
       name = "nix";
+      language-servers = ["nib"];
       auto-format = true;
       formatter = {command = "alejandra";};
     }
@@ -49,9 +50,9 @@ _: {
         typeCheckingMode = "standard";
       };
     };
-    nixd = {
-      command = "nixd";
-      args = ["--semantic-tokens=true"];
+    nib = {
+      command = "nib";
+      args = ["lsp"];
     };
   };
 }

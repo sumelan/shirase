@@ -1,10 +1,9 @@
 {
-  inputs,
   pkgs,
+  nib,
   ...
 }: let
   inherit (pkgs.lib) getExe';
-  nib = inputs.nib.packages.${pkgs.stdenv.hostPlatform.system}.default;
 in {
   vim = {
     languages.nix = {

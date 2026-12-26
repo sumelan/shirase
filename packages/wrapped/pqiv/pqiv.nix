@@ -8,7 +8,7 @@
 }: let
   inherit (functions.print) wrappedConfig;
 
-  pqivConfig = import ./_config.nix {
+  pqivConfigPath = import ./_config.nix {
     inherit
       pkgs
       extraOptions
@@ -18,8 +18,9 @@
       ;
   };
 
-  printPkg = wrappedConfig pqivConfig {
+  printPkg = wrappedConfig "${pqivConfigPath}/pqivrc" {
     name = "pqiv-print-config";
+    lang = "ini";
   };
 in
   pkgs.symlinkJoin {
@@ -30,7 +31,7 @@ in
       ln -s ${printPkg}/bin/pqiv-print-config $out/bin/pqiv-print-config
 
       wrapProgram $out/bin/pqiv \
-        --set PQIVRC_PATH ${pqivConfig}
+        --set PQIVRC_PATH ${pqivConfigPath}
     '';
     meta = {
       mainProgram = "pqiv";
