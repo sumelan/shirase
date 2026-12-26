@@ -1,5 +1,5 @@
 {pkgs}: let
-  inherit (pkgs.lib) concatMap hasPrefix hasSuffix;
+  inherit (pkgs.lib) concatMap optionals hasPrefix hasSuffix;
 in rec {
   tree = dir: {
     imports =
@@ -11,9 +11,7 @@ in rec {
         then []
         else if (builtins.readFileType p) == "directory"
         then (tree p).imports
-        else if hasSuffix ".nix" name
-        then [p]
-        else [])
+        else optionals (hasSuffix ".nix" name) [p])
       (builtins.attrNames (builtins.readDir dir));
   };
 }

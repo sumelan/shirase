@@ -23,7 +23,7 @@
     )
     pkgs.linuxKernel.packages;
   latestKernelPackage = last (
-    sort (a: b: (versionOlder a.kernel.version b.kernel.version)) (
+    sort (a: b: versionOlder a.kernel.version b.kernel.version) (
       builtins.attrValues zfsCompatibleKernelPackages
     )
   );

@@ -23,15 +23,15 @@ export NIXPKGS_ALLOW_UNFREE := "1"
 
 [group('REBUILD')]
 [doc('Build and activate the new configuration.')]
-@test *opts:
+@test *opt:
     git add -A
-    nh os test {{ opts }}
+    nh os test {{ opt }}
 
 [group('REBUILD')]
 [doc('Build and activate the new configuration, and make it the boot default.')]
-@switch *opts:
+@switch *opt:
     git add -A
-    nh os switch {{ opts }}
+    nh os switch {{ opt }}
 
 [group('CLEAN')]
 [doc('Clean all profiles but keep 5 generations.')]

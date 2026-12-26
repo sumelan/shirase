@@ -44,10 +44,9 @@
     inputModules = let
       mkModules = {
         name,
-        modules ? "nixosModules",
         opt ? "default",
       }:
-        inputs.${name}.${modules}.${opt};
+        inputs.${name}.nixosModules.${opt};
     in [
       (mkModules {name = "hjem";})
       (mkModules {name = "nix-secrets";})

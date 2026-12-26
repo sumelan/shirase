@@ -4,16 +4,15 @@
   customLib,
   ...
 }: let
-  tomlFmt = pkgs.formats.toml {};
   inherit (customLib.niri) hotkey;
+  sweet-ime = inputs.sweet-ime.packages.${pkgs.stdenv.hostPlatform.system}.default;
+  tomlFmt = pkgs.formats.toml {};
 in {
   i18n.inputMethod = {
     enable = true;
     type = "fcitx5";
     fcitx5 = {
-      addons = [
-        inputs.sweet-ime.packages.${pkgs.stdenv.hostPlatform.system}.default
-      ];
+      addons = [sweet-ime];
       waylandFrontend = true;
       settings = {
         inputMethod = {
@@ -25,15 +24,6 @@ in {
           };
           "Groups/0/Items/0".Name = "keyboard-us";
           "Groups/0/Items/1".Name = "sweetime";
-        };
-
-        addons.classicui.globalSection = {
-          Theme = "sakura";
-          Font = "Noto Sans CJK JP 14";
-          MenuFont = "Noto Sans CJK JP 14";
-          TrayFont = "Noto Sans CJK JP 14";
-          UseDarkTheme = false;
-          UseAccentColor = false;
         };
       };
     };

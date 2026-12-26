@@ -199,30 +199,13 @@ in {
       };
     };
 
-    custom = {
-      wayland.windowManager.niri.extraWindow-rule = [
-        {
-          match = [
-            {_props.app-id._raw = ''r#"^dev.duxlabs.files.chooser$"#'';}
-          ];
-          default-column-width._children = [
-            {proportion = 0.500000;}
-          ];
-          default-window-height._children = [
-            {proportion = 0.500000;}
-          ];
-          open-floating = true;
-          block-out-from = "screen-capture";
-        }
+    custom.fileSystem = {
+      persist.home.directories = [
+        ".local/share/gvfs-metadata" # folder preferences such as view mode and sort order
       ];
-      fileSystem = {
-        persist.home.directories = [
-          ".local/share/gvfs-metadata" # folder preferences such as view mode and sort order
-        ];
-        cache.home.directories = [
-          ".cache/thumbnails" # thumbnail cache
-        ];
-      };
+      cache.home.directories = [
+        ".cache/thumbnails" # thumbnail cache
+      ];
     };
   };
 }

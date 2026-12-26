@@ -33,10 +33,13 @@ in {
       pkgs.wf-recorder
       pkgs.ffmpeg
     ];
-    xdg.config.files = {
-      "dms/.changelog-2.2" = {
+
+    xdg.config.files = let
+      dmsVersion = "2.2";
+    in {
+      "dms/.changelog-${dmsVersion}" = {
         permissions = "666";
-        text = "2.2";
+        text = dmsVersion;
         type = "copy";
       };
       "dms/.firstlaunch" = {

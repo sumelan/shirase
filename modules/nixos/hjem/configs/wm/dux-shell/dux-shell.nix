@@ -105,6 +105,7 @@ in {
         {
           match = [
             {_props.app-id._raw = ''r#"^dev.duxlabs.files$"#'';}
+            {_props.app-id._raw = ''r#"^dev.duxlabs.files.chooser$"#'';}
             {_props.app-id._raw = ''r#"^dev.duxlabs.calendar$"#'';}
           ];
           default-column-width._children = [
@@ -116,11 +117,10 @@ in {
           open-floating = true;
           block-out-from = "screen-capture";
         }
-        # polkit
         {
           match = [
             {_props.app-id._raw = ''r#"^dev.duxlabs.shell$"#'';}
-            {_props.title._raw = ''r#"^認証$"#'';}
+            {_props.title._raw = ''r#"^認証$"#'';} # polkit
           ];
           block-out-from = "screen-capture";
         }
