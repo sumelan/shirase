@@ -39,12 +39,6 @@
                   "--skip=verb::execution_builder_tests::tilde_tokens"
                 ];
             });
-
-            # TODO: remove once NixOS/nixpkgs#607173 is fixed
-            # https://github.com/NixOS/nixpkgs/issues/607173
-            gnustep-base = prev.gnustep-base.override {
-              clangStdenv = prev.llvmPackages_21.stdenv;
-            };
           })
         ];
       }
