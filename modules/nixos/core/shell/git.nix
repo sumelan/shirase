@@ -1,11 +1,5 @@
 {pkgs, ...}: let
-  gitignores = [
-    ".direnv"
-    ".devenv"
-    ".envrc"
-    ".jj"
-    "node_modules"
-  ];
+  inherit (pkgs.lib) concatStringsSep;
 in {
   environment.systemPackages = [pkgs.difftastic];
 
@@ -31,8 +25,16 @@ in {
           };
           sort = "-committerdate";
         };
-        core = {
-          excludesFile = pkgs.writeText ".gitignore" (pkgs.lib.concatStringsSep "\n" gitignores);
+        core = let
+          gitignores = [
+            ".direnv"
+            ".devenv"
+            ".envrc"
+            ".jj"
+            "node_modules"
+          ];
+        in {
+          excludesFile = pkgs.writeText ".gitignore" (concatStringsSep "\n" gitignores);
         };
         diff = {
           tool = "difftastic";

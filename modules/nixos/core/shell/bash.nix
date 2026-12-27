@@ -3,9 +3,11 @@
   pkgs,
   ...
 }: let
-  histFile = "/persist${config.hjem.users.sumelan.xdg.data.directory}/bash/.bash_history";
+  inherit (pkgs.lib) getExe;
 in {
-  programs.bash = {
+  programs.bash = let
+    histFile = "/persist${config.hjem.users.sumelan.xdg.data.directory}/bash/.bash_history";
+  in {
     enable = true;
     completion.enable = true;
     shellAliases = {
@@ -40,10 +42,10 @@ in {
         # echo -e -n "\x1b[\x35 q"
         _set_beam_cursor
 
-        eval "$(${pkgs.lib.getExe pkgs.zoxide} init bash ${flags} )"
+        eval "$(${getExe pkgs.zoxide} init bash ${flags} )"
 
         if [[ :$SHELLOPTS: =~ :(vi|emacs): ]]; then
-          eval "$(${pkgs.lib.getExe pkgs.fzf} --bash)"
+          eval "$(${getExe pkgs.fzf} --bash)"
         fi
       '';
   };
