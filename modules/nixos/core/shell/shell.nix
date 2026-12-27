@@ -6,12 +6,10 @@
 }: let
   inherit
     (self.packages.${pkgs.stdenv.hostPlatform.system})
-    broot
     ns
     starship
     yt-dlp
     ;
-
   comview = inputs.comview.packages.${pkgs.stdenv.hostPlatform.system}.default;
 
   bat = pkgs.symlinkJoin {
@@ -135,24 +133,6 @@ in {
         starship
         yt-dlp
         ;
-
-      broot = broot.override {
-        extraConfig = {
-          special_paths = {
-            "/persist/.zfs/snapshot/autosnap_*" = {
-              list = "never";
-              sum = "never";
-            };
-          };
-        };
-        extraVerbs = [
-          {
-            invocation = "zsnap";
-            key = "ctrl-z";
-            internal = "focus /persist/.zfs/snapshot";
-          }
-        ];
-      };
     };
 
     variables = {
