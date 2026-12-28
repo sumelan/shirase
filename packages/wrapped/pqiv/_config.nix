@@ -4,7 +4,6 @@
   extraActions,
   extraKeybindings,
   extraRawConfig,
-  ...
 }:
 pkgs.writeTextFile {
   name = "pqivrc";

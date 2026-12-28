@@ -18,7 +18,7 @@
       ;
   };
 
-  printPkg = wrappedConfig "${pqivConfigPath}/pqivrc" {
+  printPkg = wrappedConfig (pqivConfigPath + "/pqivrc") {
     name = "pqiv-print-config";
     lang = "ini";
   };

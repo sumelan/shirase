@@ -99,18 +99,18 @@
     "type": "github",
     "owner": "manic-systems",
     "repo": "nib",
-    "rev": "9d0c986f5d7d4f8943df9d307fe709453611759d",
-    "narHash": "sha256-eyqIrHWf6j3uacTvG+H4qMEK+w+AE1imJaZffVfuagw=",
-    "lastModified": 1798296505,
+    "rev": "7af349f0ee1704357604840715a042448f4969ed",
+    "narHash": "sha256-0li1Lb7tR4aQkHpajiPWhHPMLckNXpCF9ldkXfsk/Yg=",
+    "lastModified": 1798405490,
     "public": true
   },
   "niri-nix": {
     "type": "git",
     "url": "https://codeberg.org/BANanaD3V/niri-nix",
     "ref": "HEAD",
-    "rev": "d46ef08cd04d7af228b7350190e3b42c364c515c",
-    "narHash": "sha256-SAcykzKf0WqANDPrtJeIcd4Gs1nRug94O7YvM/X/tAk=",
-    "lastModified": 1798243395
+    "rev": "41a29838c88faa2963b6a9d5d78f97feb0ef247a",
+    "narHash": "sha256-jwev15gp46FYjUh5Br4akkEdukoKUhx5G9E5nLhM0Wg=",
+    "lastModified": 1798416683
   },
   "nix-index-database": {
     "type": "github",

@@ -3,9 +3,13 @@
   functions,
   extraConfig ? {},
 }: let
+  inherit (pkgs.lib) recursiveUpdate;
   inherit (functions.print) wrappedConfig;
 
-  starshipConfig = import ./_config.nix {inherit pkgs extraConfig;};
+  starshipConfig = let
+    cfg = import ./_config.nix {inherit pkgs;};
+  in
+    pkgs.writers.writeTOML "starship.toml" (recursiveUpdate cfg extraConfig);
 
   printCfg = wrappedConfig starshipConfig {
     name = "starship-print-config";

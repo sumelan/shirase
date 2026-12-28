@@ -19,11 +19,10 @@
         mkValueString = v:
           if builtins.isBool v
           then
-            (
-              if v
-              then "True"
-              else "False"
-            )
+            if v
+            then "True"
+            else "False"
+
           else if builtins.isString v
           then ''"${v}"''
           else toString v;
