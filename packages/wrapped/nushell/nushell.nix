@@ -92,7 +92,7 @@
     pkgs.writeText "nu-env-config" (envAttrs + broot + zoxide + extraRawEnv);
 
   runtimeEnv = let
-    comview = inputs.comview.packages.${pkgs.stdenv.hostPlatform.system}.default;
+    inherit (self.packages.${pkgs.stdenv.hostPlatform.system}) comview;
     inshellah = inputs.inshellah.packages.${pkgs.stdenv.hostPlatform.system}.default;
   in
     pkgs.buildEnv {

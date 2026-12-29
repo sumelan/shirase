@@ -6,11 +6,11 @@
 }: let
   inherit
     (self.packages.${pkgs.stdenv.hostPlatform.system})
+    comview
     ns
     starship
     yt-dlp
     ;
-  comview = inputs.comview.packages.${pkgs.stdenv.hostPlatform.system}.default;
 
   bat = pkgs.symlinkJoin {
     name = "bat";

@@ -31,9 +31,6 @@ url = "gh:nixos/nixpkgs/nixos-unstable"
 url = "private:my-secrets"
 type = "fetch"
 
-[inputs.comview]
-url = "gh:sumelan/comview/flake"
-
 [inputs.kobodl]
 url = "gh:sumelan/kobo-book-downloader/jp"
 

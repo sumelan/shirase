@@ -59,6 +59,7 @@ in
       nvim = nvimPkg "nvf" {inherit inputs pkgs functions;};
 
       ns = shellPkg "ns" {inherit pkgs;};
+      comview = shellPkg "comview" {inherit pkgs;};
 
       broot = wrappedPkg "broot" {inherit pkgs functions;};
       btop = wrappedPkg "btop" {inherit pkgs functions;};
