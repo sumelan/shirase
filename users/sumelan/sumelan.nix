@@ -31,7 +31,7 @@
           user = "root";
           argument = ''
             [User]
-            Session=niri
+            Session=Niri
             SystemAccount=false
             Icon=/var/lib/AccountsService/icons/sumelan
           '';

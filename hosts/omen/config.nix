@@ -20,7 +20,6 @@ _: {
           spawn = ["dms" "ipc" "call" "brightness" "decrement" "5%" "software:DP-1"];
         };
       };
-
       xwayland = true;
     };
 

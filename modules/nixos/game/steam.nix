@@ -6,7 +6,7 @@
   programs.steam = let
     home = config.hjem.users.sumelan.directory;
     cacheHome = "/cache" + home;
-    cursorPath = "${pkgs.kdePackages.breeze}/share/icons/breeze_cursors";
+    cursorPath = "${pkgs.capitaine-cursors}/share/icons/capitaine-cursors";
   in {
     enable = true;
     package = pkgs.steam.override {
@@ -38,6 +38,12 @@
         ];
         open-maximized = true;
         opacity = 1.000000;
+      }
+      {
+        match = [
+          {_props.title._raw = ''r#"^Steam設定$"#'';}
+        ];
+        open-floating = true;
       }
     ];
 

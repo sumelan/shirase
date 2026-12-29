@@ -11,5 +11,5 @@
 
   # Load NVIDIA early so the DRM device exists before greetd starts
   boot.initrd.kernelModules = ["nvidia" "nvidia_modeset" "nvidia_uvm" "nvidia_drm"];
-  boot.kernelParams = ["nvidia-drm.modeset=1" "nvidia-drm.fbdev=1"];
+  boot.kernelParams = ["nvidia_drm.modeset=1" "nvidia_drm.fbdev=1"];
 }

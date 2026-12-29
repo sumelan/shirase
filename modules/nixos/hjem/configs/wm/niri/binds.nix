@@ -16,7 +16,7 @@ in {
               name = "  Neovim";
               desc = "Text Editor";
             };
-            spawn = ["monstar" "--working-directory" "/persist/home/sumelan/Projects" "--app-id" "nvim" "-e" "nvim"];
+            spawn = ["monstar" "--working-directory" "/persist/home/sumelan/Projects/shirase" "--app-id" "nvim" "-e" "nvim"];
           };
 
           # window
