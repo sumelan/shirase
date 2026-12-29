@@ -46,9 +46,9 @@
     "type": "github",
     "owner": "amaanq",
     "repo": "helium-flake",
-    "rev": "82482844392e3732b37a7c01461c106ecda2898e",
-    "narHash": "sha256-9krFGLXG8D2QWsleYpwqrFIOB4uJu9hKe4lSgP23agg=",
-    "lastModified": 1798341015,
+    "rev": "3a7ab5145bf8ef5bb9a4c3bcff23fdb18f99bb91",
+    "narHash": "sha256-nwvnX2R5E6nKZai49PGlBMfI7AEz/+uVDnSWM7JMbWE=",
+    "lastModified": 1798465253,
     "public": true
   },
   "hjem": {

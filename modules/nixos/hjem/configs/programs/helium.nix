@@ -41,34 +41,26 @@ in {
   hjem.users.sumelan = {
     packages = [helium];
 
-    # Add widevine support, inspired from this comment:
-    # https://github.com/imputnet/helium/issues/116#issuecomment-3668370766
-    xdg = {
-      config.files."net.imput.helium/WidevineCdm/latest-component-updated-widevine-cdm".text = ''
-        {"Path":"${pkgs.widevine-cdm}/share/google/chrome/WidevineCdm"}
-      '';
-
-      mime-apps = let
-        handlers = [
-          "x-scheme-handler/unknown"
-          "x-scheme-handler/about"
-          "x-scheme-handler/https"
-          "x-scheme-handler/http"
-          "text/html"
-        ];
-        images = [
-          "image/jpeg"
-          "image/gif"
-          "image/webp"
-          "image/png"
-          "application/pdf"
-        ];
-        genHelium = list: genAttrs list (_: "helium.desktop");
-      in {
-        default-applications = genHelium handlers;
-        added-associations = genHelium handlers;
-        removed-associations = genHelium images;
-      };
+    xdg.mime-apps = let
+      handlers = [
+        "x-scheme-handler/unknown"
+        "x-scheme-handler/about"
+        "x-scheme-handler/https"
+        "x-scheme-handler/http"
+        "text/html"
+      ];
+      images = [
+        "image/jpeg"
+        "image/gif"
+        "image/webp"
+        "image/png"
+        "application/pdf"
+      ];
+      genHelium = list: genAttrs list (_: "helium.desktop");
+    in {
+      default-applications = genHelium handlers;
+      added-associations = genHelium handlers;
+      removed-associations = genHelium images;
     };
   };
 
