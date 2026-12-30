@@ -51,15 +51,16 @@ in
 
       nvimPkg = pkg:
         pkgs.callPackage ../packages/nvim/${pkg}.nix;
-      shellPkg = pkg:
-        pkgs.callPackage ../packages/shell/${pkg}.nix;
+      selfPkg = pkg:
+        pkgs.callPackage ../packages/self/${pkg}.nix;
       wrappedPkg = pkg:
         pkgs.callPackage ../packages/wrapped/${pkg}/${pkg}.nix;
     in {
       nvim = nvimPkg "nvf" {inherit inputs pkgs functions;};
 
-      ns = shellPkg "ns" {inherit pkgs;};
-      comview = shellPkg "comview" {inherit pkgs;};
+      comview = selfPkg "comview" {inherit pkgs;};
+      ns = selfPkg "ns" {inherit pkgs;};
+      qobine = selfPkg "qobine" {inherit pkgs;};
 
       broot = wrappedPkg "broot" {inherit pkgs functions;};
       btop = wrappedPkg "btop" {inherit pkgs functions;};

@@ -65,9 +65,9 @@
     "type": "github",
     "owner": "sumelan",
     "repo": "kobo-book-downloader",
-    "rev": "dafd8f4204d9cdf91ac6e9e553117ac18424a60a",
-    "narHash": "sha256-bzA7VaejfzzKOwgu8HoHpMlxc6dDbsoowdBQvMqjHwA=",
-    "lastModified": 1798201340,
+    "rev": "87688876f9a800d03da3335fa0bc7fe1fe65f02b",
+    "narHash": "sha256-S/YlwTrg6uNLvWLG+aPUm8OlwgXWOVag1Tusld5gNIA=",
+    "lastModified": 1798603207,
     "public": true
   },
   "monstar": {
@@ -91,9 +91,9 @@
     "type": "github",
     "owner": "manic-systems",
     "repo": "nib",
-    "rev": "7af349f0ee1704357604840715a042448f4969ed",
-    "narHash": "sha256-0li1Lb7tR4aQkHpajiPWhHPMLckNXpCF9ldkXfsk/Yg=",
-    "lastModified": 1798405490,
+    "rev": "40ff5aa02bc99da986bdfddbb3b9435e524523cf",
+    "narHash": "sha256-DGjKdBecDTS30nb7tbRZsNtIOZSAi0E75ICd7hSbJvk=",
+    "lastModified": 1798569778,
     "public": true
   },
   "niri-nix": {
