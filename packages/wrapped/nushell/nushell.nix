@@ -9,6 +9,12 @@
   extraRuntimeInputs ? [],
 }: let
   inherit
+    (builtins)
+    readFile
+    toJSON
+    attrValues
+    ;
+  inherit
     (pkgs.lib)
     mapAttrsToList
     concatStringsSep
@@ -18,9 +24,10 @@
   inherit (self.packages.${pkgs.stdenv.hostPlatform.system}.starship) starshipConfig;
 
   nuConfig = let
-    cfg = builtins.readFile ./config.nu;
-    def = (builtins.readFile ./def.nu) + (builtins.readFile ./tack.nu);
-    starship = builtins.readFile ./starship.nu;
+    baseConfig = readFile ./config.nu;
+    def = (readFile ./def.nu) + (readFile ./tack.nu);
+    starship = readFile ./starship.nu;
+    cfg = baseConfig + def + starship;
 
     shellAliases = import ./_aliases.nix {};
     mergedAliases = shellAliases.basic // shellAliases.extra // shellAliases.nu // extraAliases;
@@ -31,6 +38,21 @@
         ${concatStringsSep "\n" (
           mapAttrsToList (k: v: "alias ${k} = ${v}") mergedAliases
         )}
+
+      '';
+
+    broot =
+      # nu
+      ''
+        # ── broot ──────────────────────────────────────────────────────────────────────
+        source ${
+          pkgs.runCommand "br.nu" {} ''
+            # broot >= 1.51 exports `main` instead of `br`.
+            # Rename back to `br` to keep `source` working.
+            ${getExe pkgs.broot} --print-shell-function nushell \
+            | sed 's/export def --env main/export def --env br/' > $out
+          ''
+        }
 
       '';
 
@@ -45,14 +67,23 @@
         }
 
       '';
+
+    zoxide =
+      # nu
+      ''
+        # ── zoxide ──────────────────────────────────────────────────────────────────────
+        source ${
+          pkgs.runCommand "zoxide.nu" {} ''
+            ${getExe pkgs.zoxide} init nushell >> "$out"
+          ''
+        }
+
+      '';
+
+    apps = broot + nix-your-shell + zoxide;
   in
     pkgs.writeText "nu-config" (
-      cfg
-      + def
-      + starship
-      + nix-your-shell
-      + aliases
-      + extraRawConfig
+      cfg + apps + aliases + extraRawConfig
     );
 
   nuEnvConfig = let
@@ -62,34 +93,13 @@
 
     envAttrs =
       (concatStringsSep "\n" (
-        mapAttrsToList (k: v: "$env.${k} = ${builtins.toJSON v}") env
+        mapAttrsToList (k: v: "$env.${k} = ${toJSON v}") env
       ))
       + "\n";
-
-    broot =
-      # nu
-      ''
-        source ${
-          pkgs.runCommand "br.nu" {} ''
-            # broot >= 1.51 exports `main` instead of `br`.
-            # Rename back to `br` to keep `source` working.
-            ${getExe pkgs.broot} --print-shell-function nushell \
-            | sed 's/export def --env main/export def --env br/' > $out
-          ''
-        }
-      '';
-
-    zoxide =
-      # nu
-      ''
-        source ${
-          pkgs.runCommand "zoxide.nu" {} ''
-            ${getExe pkgs.zoxide} init nushell >> "$out"
-          ''
-        }
-      '';
   in
-    pkgs.writeText "nu-env-config" (envAttrs + broot + zoxide + extraRawEnv);
+    pkgs.writeText "nu-env-config" (
+      envAttrs + extraRawEnv
+    );
 
   runtimeEnv = let
     inherit (self.packages.${pkgs.stdenv.hostPlatform.system}) comview;
@@ -99,7 +109,7 @@
       name = "nushell-runtime-env";
       pathsToLink = ["/bin"];
       paths =
-        builtins.attrValues {
+        attrValues {
           inherit
             (pkgs)
             # direnv

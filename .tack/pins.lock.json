@@ -19,18 +19,18 @@
     "type": "github",
     "owner": "duxlabs-dev",
     "repo": "dux-shell",
-    "rev": "b85a16b8de7610ca1c3cbda55cf02d25968b96d9",
-    "narHash": "sha256-x1PeiJf+PXU3J3qHzxOD0sm9LOyCXR9qAN3clJXoG4A=",
-    "lastModified": 1798253824,
+    "rev": "b1417deaa3d303080c80a9be1f39454df5d152ba",
+    "narHash": "sha256-WnHJKggSf7g5EWo71cI7MNNG6XvjvJ/TEhIuxc3B9QM=",
+    "lastModified": 1798593812,
     "public": true
   },
   "dux-plugin-registry": {
     "type": "github",
     "owner": "duxlabs-dev",
     "repo": "dux-plugin-registry",
-    "rev": "8ec3f228c914851592affa1fe5ab9fdba6a854c8",
-    "narHash": "sha256-RDqgVdIHXNZpR2+lgG8CKVhLe3VuCr+HQdAQse/ZrY0=",
-    "lastModified": 1798257405,
+    "rev": "8817834d79cc9e1373569960c4c2ba7790182f0c",
+    "narHash": "sha256-9j4Iom66aqET/Bj2dGcU4wM9tukqC01qXJxsUf4x+xs=",
+    "lastModified": 1798638461,
     "public": true
   },
   "helium": {
@@ -46,9 +46,9 @@
     "type": "github",
     "owner": "feel-co",
     "repo": "hjem",
-    "rev": "30de372598c69d4e9e60d8dc475b94ade5374f6d",
-    "narHash": "sha256-olKRa9I/qbBn7Al2xLxLUNc4Bv+vYikOXwHlxkswUTw=",
-    "lastModified": 1797908924,
+    "rev": "c498394da46e48fd817dfeefe513ad60fadaab23",
+    "narHash": "sha256-185V9XkUsBkIVpNO/pWF8sZcXdtsko5lJCEwOBiPu2E=",
+    "lastModified": 1798581216,
     "public": true
   },
   "inshellah": {
@@ -116,18 +116,18 @@
     "type": "github",
     "owner": "unnamed-systems",
     "repo": "nix-secrets",
-    "rev": "883dbc6f586ae74f87e9fb19279a8252d2edcec9",
-    "narHash": "sha256-BFAYpjsVKi2Ch6ycBXR4cuqGQ9OwJJ17HL37YAEbskM=",
-    "lastModified": 1798467506,
+    "rev": "066b63f92e22c0029d4ce5c4215fb8036cd691a2",
+    "narHash": "sha256-DnrDtgL9a40dYKBa7FRkDVrDot2m3RK5g6WfBqEPijc=",
+    "lastModified": 1798569959,
     "public": true
   },
   "nixpkgs": {
     "type": "github",
     "owner": "nixos",
     "repo": "nixpkgs",
-    "rev": "c4761e97a7a1219b83355ea42658cecc5f6d9b40",
-    "narHash": "sha256-5MIUMnEVzI7fB5zVYtp7fVQCyDzDlwexov826oEZs/E=",
-    "lastModified": 1798465808,
+    "rev": "0a961f2ba865a8881a7689536f72d7a37a9b0c9b",
+    "narHash": "sha256-cFFBlN1oB3vUYCTO5xXnLITRXejvLt/Nu7qx63hJFRs=",
+    "lastModified": 1798585937,
     "public": true
   },
   "nvf": {
