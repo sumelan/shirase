@@ -54,7 +54,7 @@ in {
             IdentityFile ~/.ssh/id_ed25519
 
           Host omen
-            HostName 192.168.68.53
+            HostName 192.168.68.56
             Port 22
             User sumelan
 

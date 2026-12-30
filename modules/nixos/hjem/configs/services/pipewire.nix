@@ -1,8 +1,5 @@
 {pkgs, ...}: let
-  inherit
-    (pkgs.lib)
-    getExe'
-    ;
+  inherit (pkgs.lib) getExe';
 in {
   hjem.users.sumelan = {
     packages = [pkgs.pwvucontrol];

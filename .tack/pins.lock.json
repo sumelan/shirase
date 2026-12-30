@@ -13,7 +13,6 @@
     "nix-secrets": "github:unnamed-systems/nix-secrets",
     "nixpkgs": "github:nixos/nixpkgs/nixos-unstable",
     "nvf": "github:notashelf/nvf",
-    "sonora": "github:sonorahq/sonora",
     "sweet-ime": "github:frost-1256/sweet-ime"
   },
   "dms": {
@@ -147,15 +146,6 @@
     "rev": "00be7f7dd1a11ae0605386f2272288de7cf33abe",
     "narHash": "sha256-s/A2rSO2Ndf8Y5yiouesnI/3Zkn9pmVGF2NxFxOUvx8=",
     "lastModified": 1792953443
-  },
-  "sonora": {
-    "type": "github",
-    "owner": "sonorahq",
-    "repo": "sonora",
-    "rev": "db52bb5b3b614b2063f4ff24b81c7fc835683229",
-    "narHash": "sha256-YNtI+2o/0RWHZ5uLhESnlqWEDATl912QRuuk4wTFbEQ=",
-    "lastModified": 1798339554,
-    "public": true
   },
   "sweet-ime": {
     "type": "github",

@@ -67,9 +67,6 @@ url = "gh:duxlabs-dev/dux-plugin-registry"
 [inputs.monstar]
 url = "gh:rockorager/monstar"
 
-[inputs.sonora]
-url = "gh:sonorahq/sonora"
-
 [inputs.sweet-ime]
 url = "gh:frost-1256/sweet-ime"
 
