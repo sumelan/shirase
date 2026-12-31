@@ -33,7 +33,7 @@ in {
         runtimeInputs = [qobine];
         text = ''
           export ALSA_CONFIG_PATH=${alsaConf}
-          exec "''${@:-qobine-gtk}"
+          exec "''${@:-qobine-tui}"
         '';
       })
     ];
