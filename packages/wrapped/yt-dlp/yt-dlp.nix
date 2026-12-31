@@ -8,14 +8,13 @@
     (builtins)
     stringLength
     concatLists
+    isBool
     attrValues
     ;
   inherit
     (pkgs.lib)
-    pipe
     mapAttrsToList
-    isBool
-    isList
+    toList
     remove
     concatStringsSep
     recursiveUpdate
@@ -42,17 +41,11 @@
           else "--no-${name}"
         else "${prefix}${name} ${toString value}";
     in
-      pipe settings [
-        (mapAttrsToList (
-          name: value:
-            if isList value
-            then map (singleOption name) value
-            else [(singleOption name value)]
-        ))
-        concatLists
-        (remove "")
-        (concatStringsSep "\n")
-      ];
+      concatStringsSep "\n" (remove "" (concatLists (
+        mapAttrsToList
+        (name: value: map (singleOption name) (toList value))
+        settings
+      )));
   in
     pkgs.writeTextFile {
       name = "yt-dlp.conf";
