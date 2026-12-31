@@ -1,11 +1,7 @@
 {pkgs, ...}: {
   services.audiobookshelf = {
     enable = true;
-    package = pkgs.audiobookshelf.override {
-      ffmpeg_9-headless = pkgs.ffmpeg_9-headless.override {
-        withUnfree = true; # Allow unfree dependencies (for Nvidia features notably)
-      };
-    };
+    package = pkgs.audiobookshelf;
     host = "0.0.0.0"; # "127.0.0.1" means localhost only
     port = 8234;
     openFirewall = true;
