@@ -23,10 +23,11 @@
   nixpkgs.hostPlatform = pkgs.lib.mkDefault "x86_64-linux";
   hardware.cpu.intel.updateMicrocode = pkgs.lib.mkDefault config.hardware.enableRedistributableFirmware;
 
-  hardware.firmware = let
-    vbtFirmware = pkgs.runCommand "firmware-vbt-patched" {} ''
-      mkdir -p $out/lib/firmware
-      cp "${./vbt_patched.bin}" $out/lib/firmware/vbt
-    '';
-  in [vbtFirmware];
+  # 90 Hz display
+  # hardware.firmware = let
+  #   vbtFirmware = pkgs.runCommand "firmware-vbt-patched" {} ''
+  #     mkdir -p $out/lib/firmware
+  #     cp "${./vbt_patched.bin}" $out/lib/firmware/vbt
+  #   '';
+  # in [vbtFirmware];
 }

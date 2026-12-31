@@ -4,6 +4,12 @@
   ...
 }: let
   inherit
+    (builtins)
+    match
+    tryEval
+    attrValues
+    ;
+  inherit
     (pkgs.lib)
     filterAttrs
     last
@@ -16,15 +22,15 @@
   zfsCompatibleKernelPackages =
     filterAttrs (
       name: kernelPackages:
-        (builtins.match "linux_[0-9]+_[0-9]+" name)
+        (match "linux_[0-9]+_[0-9]+" name)
         != null
-        && (builtins.tryEval kernelPackages).success
+        && (tryEval kernelPackages).success
         && (!kernelPackages.${config.boot.zfs.package.kernelModuleAttribute}.meta.broken)
     )
     pkgs.linuxKernel.packages;
   latestKernelPackage = last (
     sort (a: b: versionOlder a.kernel.version b.kernel.version) (
-      builtins.attrValues zfsCompatibleKernelPackages
+      attrValues zfsCompatibleKernelPackages
     )
   );
 in {

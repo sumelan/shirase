@@ -5,6 +5,12 @@
   extraRuntimeInputs ? [],
 }: let
   inherit
+    (builtins)
+    stringLength
+    concatLists
+    attrValues
+    ;
+  inherit
     (pkgs.lib)
     pipe
     mapAttrsToList
@@ -21,7 +27,7 @@
 
     toYtdlpConf = settings: let
       singleOption = name: value: let
-        isShort = builtins.stringLength name == 1;
+        isShort = stringLength name == 1;
         prefix =
           if isShort
           then "-"
@@ -43,7 +49,7 @@
             then map (singleOption name) value
             else [(singleOption name value)]
         ))
-        builtins.concatLists
+        concatLists
         (remove "")
         (concatStringsSep "\n")
       ];
@@ -57,7 +63,7 @@
     name = "ytdlp-runtime-env";
     pathsToLink = ["/bin"];
     paths =
-      builtins.attrValues {
+      attrValues {
         inherit (pkgs) ffmpeg;
         mutagen = pkgs.python313.withPackages (ps: [ps.mutagen]);
       }

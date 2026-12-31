@@ -4,6 +4,11 @@
   pkg ? pkgs.btop,
   extraConfig ? {},
 }: let
+  inherit
+    (builtins)
+    isBool
+    isString
+    ;
   inherit (pkgs.lib) recursiveUpdate;
   inherit
     (pkgs.lib.generators)
@@ -17,13 +22,13 @@
     toBtopConf = toKeyValue {
       mkKeyValue = mkKeyValueDefault {
         mkValueString = v:
-          if builtins.isBool v
+          if isBool v
           then
             if v
             then "True"
             else "False"
 
-          else if builtins.isString v
+          else if isString v
           then ''"${v}"''
           else toString v;
       } " = ";

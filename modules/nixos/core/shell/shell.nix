@@ -4,6 +4,7 @@
   pkgs,
   ...
 }: let
+  inherit (builtins) attrValues;
   inherit
     (self.packages.${pkgs.stdenv.hostPlatform.system})
     comview
@@ -50,7 +51,7 @@
     runtimeEnv = pkgs.buildEnv {
       name = "just-runtime-env";
       pathsToLink = ["/bin"];
-      paths = builtins.attrValues {
+      paths = attrValues {
         inherit (pkgs) hyperfine;
         inherit comview;
       };
@@ -111,7 +112,7 @@
     };
 in {
   environment = {
-    systemPackages = builtins.attrValues {
+    systemPackages = attrValues {
       inherit
         (pkgs)
         curl

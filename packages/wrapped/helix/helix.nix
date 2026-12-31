@@ -6,6 +6,7 @@
   extraLang ? {},
   extraRuntimeInputs ? [],
 }: let
+  inherit (builtins) attrValues;
   inherit (pkgs.lib) recursiveUpdate;
   inherit (functions.print) wrappedConfig;
 
@@ -26,7 +27,7 @@
       name = "helix-runtime-env";
       pathsToLink = ["/bin"];
       paths =
-        builtins.attrValues {
+        attrValues {
           inherit
             (pkgs)
             # Nix

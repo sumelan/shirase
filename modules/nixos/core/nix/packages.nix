@@ -1,4 +1,6 @@
-{pkgs, ...}: {
+{pkgs, ...}: let
+  inherit (builtins) attrValues;
+in {
   nixpkgs.overlays = [
     (_final: prev: {
       inherit
@@ -10,7 +12,7 @@
     })
   ];
 
-  environment.systemPackages = builtins.attrValues {
+  environment.systemPackages = attrValues {
     inherit
       (pkgs)
       nix-init

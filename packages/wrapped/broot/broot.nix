@@ -5,6 +5,7 @@
   extraVerbs ? [],
   extraRuntimeInputs ? [],
 }: let
+  inherit (builtins) attrValues;
   inherit (pkgs.lib) getExe recursiveUpdate;
   inherit (functions.recursive) attrsList;
   inherit (functions.print) wrappedConfig;
@@ -40,7 +41,7 @@
     name = "broot-runtime-env";
     pathsToLink = ["/bin"];
     paths =
-      builtins.attrValues {
+      attrValues {
         inherit
           (pkgs)
           direnv

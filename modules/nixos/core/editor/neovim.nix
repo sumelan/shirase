@@ -3,11 +3,12 @@
   pkgs,
   ...
 }: let
+  inherit (builtins) attrValues;
   inherit (pkgs.lib) genAttrs;
   inherit (self.packages.${pkgs.stdenv.hostPlatform.system}) nvim;
 in {
   environment = {
-    systemPackages = builtins.attrValues {
+    systemPackages = attrValues {
       inherit nvim;
       inherit (pkgs) wl-clipboard-rs;
     };

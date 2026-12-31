@@ -3,6 +3,7 @@
   pkgs,
   ...
 }: let
+  inherit (builtins) attrValues;
   inherit (pkgs.lib) mkOption;
   inherit (pkgs.lib.types) str listOf package;
 in {
@@ -32,7 +33,7 @@ in {
       inherit (config.custom.fonts) packages;
     };
 
-    custom.fonts.packages = builtins.attrValues {
+    custom.fonts.packages = attrValues {
       inherit
         (pkgs)
         noto-fonts

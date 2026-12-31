@@ -1,18 +1,26 @@
-{pkgs}: rec {
+{pkgs}: let
+  inherit
+    (builtins)
+    mapAttrs
+    isAttrs
+    isList
+    ;
+  inherit (pkgs.lib) foldl';
+in rec {
   attrs = lhs: rhs:
     lhs
     // rhs
-    // (builtins.mapAttrs (
+    // (mapAttrs (
         rName: rValue: let
           lValue = lhs.${rName} or null;
         in
-          if builtins.isAttrs lValue && builtins.isAttrs rValue
+          if isAttrs lValue && isAttrs rValue
           then attrs lValue rValue
-          else if builtins.isList lValue && builtins.isList rValue
+          else if isList lValue && isList rValue
           then lValue ++ rValue
           else rValue
       )
       rhs);
 
-  attrsList = attrsets: pkgs.lib.foldl' attrs {} attrsets;
+  attrsList = attrsets: foldl' attrs {} attrsets;
 }

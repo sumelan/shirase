@@ -3,6 +3,7 @@
   pkgs,
   ...
 }: let
+  inherit (builtins) attrValues;
   inherit (pkgs.lib) mkOption;
   inherit (pkgs.lib.types) listOf;
   jsonFmt = pkgs.formats.json {};
@@ -41,7 +42,7 @@ in {
     };
 
     hjem.users.sumelan = {
-      packages = builtins.attrValues {
+      packages = attrValues {
         inherit
           (pkgs)
           file-roller

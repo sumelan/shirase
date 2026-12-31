@@ -46,9 +46,9 @@
     "type": "github",
     "owner": "feel-co",
     "repo": "hjem",
-    "rev": "c498394da46e48fd817dfeefe513ad60fadaab23",
-    "narHash": "sha256-185V9XkUsBkIVpNO/pWF8sZcXdtsko5lJCEwOBiPu2E=",
-    "lastModified": 1798581216,
+    "rev": "04b767d09f57e95ecda5f7d789286d321f0f353c",
+    "narHash": "sha256-d65suGvH/3uH2nP3FkYe3fv7nE9YkrVuZfgRdUyMBGQ=",
+    "lastModified": 1798681745,
     "public": true
   },
   "inshellah": {
@@ -90,18 +90,18 @@
     "type": "github",
     "owner": "manic-systems",
     "repo": "nib",
-    "rev": "40ff5aa02bc99da986bdfddbb3b9435e524523cf",
-    "narHash": "sha256-DGjKdBecDTS30nb7tbRZsNtIOZSAi0E75ICd7hSbJvk=",
-    "lastModified": 1798569778,
+    "rev": "2ac5daefea27ab31eb235512003aceea89569120",
+    "narHash": "sha256-+6BpC8kq2z7wsF7Irm2ayj+glJUi8Mkc5jI4VZ6Zqv0=",
+    "lastModified": 1798684182,
     "public": true
   },
   "niri-nix": {
     "type": "git",
     "url": "https://codeberg.org/BANanaD3V/niri-nix",
     "ref": "HEAD",
-    "rev": "bcf1f35dfeb698fd39d0bb0e4a81fbf3d3bf9812",
-    "narHash": "sha256-RywkO3JCZIPzeEezmbySLXy1J2SSyQXxm2TI89TQJeU=",
-    "lastModified": 1798502611
+    "rev": "d118ea304fe4beb8e05765103d2f9ba33d2116b1",
+    "narHash": "sha256-4JNTeWNYSxg7GHWCiPCZmdV4fw76Z2l+wdiuK0douDs=",
+    "lastModified": 1798675750
   },
   "nix-index-database": {
     "type": "github",

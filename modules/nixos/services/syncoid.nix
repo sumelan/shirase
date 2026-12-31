@@ -2,12 +2,15 @@
   self,
   pkgs,
   ...
-}: {
+}: let
+  inherit (builtins) attrValues;
+  inherit (pkgs.lib) mkDefault;
+in {
   imports = [
     (self + "/users/syncoid/syncoid.nix")
   ];
 
-  environment.systemPackages = builtins.attrValues {
+  environment.systemPackages = attrValues {
     inherit
       (pkgs)
       lzop # fast file compressor
@@ -19,7 +22,7 @@
   services.syncoid = {
     enable = true;
     # 23:14 daily
-    interval = pkgs.lib.mkDefault "*-*-* 23:14:00";
+    interval = mkDefault "*-*-* 23:14:00";
   };
 
   systemd.tmpfiles.settings.preservation = {
