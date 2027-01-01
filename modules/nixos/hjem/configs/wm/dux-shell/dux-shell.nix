@@ -61,6 +61,10 @@ in {
           _props.hotkey-overlay-title = duxKey "Wallpapers: Cycle to Previous";
           spawn = ["dms" "ipc" "call" "wallpaper" "prev"];
         };
+        "Mod+D" = {
+          _props.hotkey-overlay-title = duxKey "Dashboard: Toggle Overview";
+          spawn = ["dms" "ipc" "call" "dash" "toggle" "overview"];
+        };
         "Mod+X" = {
           _props.hotkey-overlay-title = duxKey "System: Open Powermenu";
           spawn = ["dms" "ipc" "call" "powermenu" "toggle"];

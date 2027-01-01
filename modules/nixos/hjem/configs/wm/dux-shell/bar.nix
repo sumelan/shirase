@@ -6,6 +6,7 @@ _: {
           autoHide = false;
           autoHideDelay = 250;
           barInsetPadding = -1;
+          batteryColorMode = "level";
           borderColor = "surfaceText";
           borderEnabled = false;
           borderOpacity = 1;
@@ -26,12 +27,16 @@ _: {
           id = "default";
           innerPadding = 2;
           island = true;
+          islandActivityColors = false;
           islandAlongOffset = 0;
+          islandBatteryStyle = "duo";
           islandCompactThickness = 38;
           islandDashTabs = false;
+          islandExpandedOpacity = -1;
           islandFloating = true;
           islandFreeEdgeMargin = 25;
           islandHighContrast = false;
+          islandHomeCompactTight = false;
           islandHomeLayout = [
             {
               enabled = true;
@@ -74,6 +79,7 @@ _: {
               id = "tray";
             }
           ];
+          islandHomeStatusContent = "battery";
           islandMediaAutoSwitch = true;
           islandMediaClockVisible = false;
           islandMediaControls = true;
@@ -83,7 +89,7 @@ _: {
           islandNotificationPopups = true;
           islandOuterGap = 4;
           islandPalette = "default";
-          islandPillShape = false;
+          islandPillShape = true;
           islandPlacement = "free";
           islandReserveThickness = 40;
           islandRouteClipboard = "follow";
@@ -157,6 +163,8 @@ _: {
             sectionId = "center";
           };
           leftWidgets = [];
+          maximizeWidgetIcons = false;
+          maximizeWidgetText = false;
           name = "Main Bar";
           noBackground = false;
           openOnOverview = true;
