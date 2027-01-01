@@ -12,6 +12,7 @@
     "nix-index-database": "github:nix-community/nix-index-database",
     "nix-secrets": "github:unnamed-systems/nix-secrets",
     "nixpkgs": "github:nixos/nixpkgs/nixos-unstable",
+    "nu-autocomplete": "github:yutkat/nu-autocomplete",
     "nvf": "github:notashelf/nvf",
     "sweet-ime": "github:frost-1256/sweet-ime"
   },
@@ -128,6 +129,19 @@
     "rev": "0a961f2ba865a8881a7689536f72d7a37a9b0c9b",
     "narHash": "sha256-cFFBlN1oB3vUYCTO5xXnLITRXejvLt/Nu7qx63hJFRs=",
     "lastModified": 1798585937,
+    "public": true
+  },
+  "nu-autocomplete": {
+    "type": "github",
+    "owner": "yutkat",
+    "repo": "nu-autocomplete",
+    "rev": "5b672f212bb6ba6c05704a975f1e34a21c1bcd39",
+    "narHash": "sha256-A4hy0xC9xn69DbcFQtEJa8aK9ttFEVwYHJ5rpBGvoEU=",
+    "lastModified": 1797400382,
+    "archive": {
+      "hash": "sha256-JYzSbedB3Nlvnn7L5Amkkn24FNLwVXqA319/t+GVEM0=",
+      "outHash": "sha256-yT8LNQm2jps7Ar8KLpCZqC5O9leJY+LhEycC1DKqW3U="
+    },
     "public": true
   },
   "nvf": {

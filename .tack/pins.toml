@@ -72,3 +72,7 @@ url = "gh:frost-1256/sweet-ime"
 
 [inputs.nib]
 url = "github:manic-systems/nib"
+
+[inputs.nu-autocomplete]
+url = "gh:yutkat/nu-autocomplete"
+type = "fetch"

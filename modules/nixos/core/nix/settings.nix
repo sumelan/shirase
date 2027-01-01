@@ -6,6 +6,7 @@
 }: let
   inherit
     (pkgs.lib)
+    isString
     sort
     concatStringsSep
     optionalString
@@ -45,14 +46,15 @@ in {
   };
 
   nix = let
-    flakeInputs = removeAttrs (import "${self}/.tack") (
+    fromTack = import (self + "/.tack") {};
+    flakeInputs =
       # remove unknown inputs tack bring to
-      ["__functor" "_meta" "_patched"]
+      removeAttrs fromTack ["__functor" "_meta" "_patched"]
       # remove non-flake inputs
-      ++ [
-        "my-secrets"
-      ]
-    );
+      |> mapAttrs (_: inputs:
+        if isString inputs
+        then {outPath = inputs;}
+        else inputs);
     nix-path = mapAttrsToList (n: _: "${n}=flake:${n}") flakeInputs;
     registry = mapAttrs (_: flake: {inherit flake;}) flakeInputs;
   in {

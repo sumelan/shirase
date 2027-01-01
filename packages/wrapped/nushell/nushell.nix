@@ -24,13 +24,7 @@
   inherit (self.packages.${pkgs.stdenv.hostPlatform.system}.starship) starshipConfig;
 
   nuConfig = let
-    baseConfig = readFile ./config.nu;
-    def = (readFile ./def.nu) + (readFile ./tack.nu);
-    starship = readFile ./starship.nu;
     cfg = baseConfig + def + starship;
-
-    shellAliases = import ./_aliases.nix {};
-    mergedAliases = shellAliases.basic // shellAliases.extra // shellAliases.nu // extraAliases;
     aliases =
       # nu
       ''
@@ -40,6 +34,22 @@
         )}
 
       '';
+    apps = broot + nix-your-shell + zoxide;
+    auto-complete =
+      # nu
+      ''
+        # ── auto-complete ──────────────────────────────────────────────────────────────────────
+        use ${inputs.nu-autocomplete}/nu-autocomplete
+        nu-autocomplete enable --trigger space --accept-keys [alt+l]
+
+      '';
+
+    baseConfig = readFile ./config.nu;
+    def = (readFile ./def.nu) + (readFile ./tack.nu);
+    starship = readFile ./starship.nu;
+
+    shellAliases = import ./_aliases.nix {};
+    mergedAliases = shellAliases.basic // shellAliases.extra // shellAliases.nu // extraAliases;
 
     broot =
       # nu
@@ -55,7 +65,6 @@
         }
 
       '';
-
     nix-your-shell =
       # nu
       ''
@@ -67,7 +76,6 @@
         }
 
       '';
-
     zoxide =
       # nu
       ''
@@ -79,11 +87,9 @@
         }
 
       '';
-
-    apps = broot + nix-your-shell + zoxide;
   in
     pkgs.writeText "nu-config" (
-      cfg + apps + aliases + extraRawConfig
+      cfg + apps + aliases + auto-complete + extraRawConfig
     );
 
   nuEnvConfig = let

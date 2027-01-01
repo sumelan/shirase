@@ -2,7 +2,6 @@
 
 $env.config = {
     show_banner: false
-
     buffer_editor: "vim"
 
     ls: {
@@ -75,6 +74,39 @@ $env.config = {
     }
 }
 
+# ── IDE-style menu ──────────────────────────────────────────────────────────────────────
+
+$env.config.menus = (
+    $env.config.menus
+    | where name != ide_completion_menu
+    | append {
+        name: ide_completion_menu
+        input_mode: cursor_prefix
+        marker: "| "
+        type: {
+            layout: ide
+            min_completion_width: 0
+            max_completion_width: 50
+            max_completion_height: 10
+            padding: 0
+            border: true
+            cursor_offset: 0
+            description_mode: prefer_right
+            min_description_width: 15
+            max_description_width: 50
+            max_description_height: 10
+            description_offset: 1
+            correct_cursor_pos: true
+        }
+        style: {
+            text: green
+            selected_text: { attr: r }
+            description_text: yellow
+            match_text: { attr: u }
+            selected_match_text: { attr: ur }
+        }
+    }
+)
 
 # ── Direnv ──────────────────────────────────────────────────────────────────────
 

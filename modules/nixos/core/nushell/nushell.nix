@@ -29,6 +29,7 @@ in {
     inshellah = {
       enable = true;
       nushellPackage = config.programs.nushell.package;
+      extraScrapePackages = config.hjem.users.sumelan.packages;
     };
   };
 
@@ -36,4 +37,10 @@ in {
     "/run/current-system/sw/bin/nu"
     "${nushell}/bin/nu"
   ];
+
+  custom.fileSystem = {
+    persist.home.directories = [
+      ".config/nushell"
+    ];
+  };
 }
