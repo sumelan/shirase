@@ -62,8 +62,8 @@ in {
           spawn = ["dms" "ipc" "call" "wallpaper" "prev"];
         };
         "Mod+D" = {
-          _props.hotkey-overlay-title = duxKey "Dashboard: Toggle Overview";
-          spawn = ["dms" "ipc" "call" "dash" "toggle" "overview"];
+          _props.hotkey-overlay-title = duxKey "Island: Toggle Home";
+          spawn = ["dms" "ipc" "call" "island" "toggle" "home"];
         };
         "Mod+X" = {
           _props.hotkey-overlay-title = duxKey "System: Open Powermenu";
@@ -72,6 +72,10 @@ in {
         "Mod+Comma" = {
           _props.hotkey-overlay-title = duxKey "System: Open settings";
           spawn = ["dms" "ipc" "call" "settings" "toggle"];
+        };
+        "Mod+Period" = {
+          _props.hotkey-overlay-title = duxKey "Island: Toggle Control Center";
+          spawn = ["dms" "ipc" "call" "island" "toggle" "control-center"];
         };
 
         "Print" = {spawn = ["dms" "screenshot" "region"];};
