@@ -5,6 +5,7 @@ _: {
         {
           autoHide = false;
           autoHideDelay = 250;
+          barInsetPadding = -1;
           borderColor = "surfaceText";
           borderEnabled = false;
           borderOpacity = 1;
@@ -19,13 +20,17 @@ _: {
           gothCornerRadiusOverride = false;
           gothCornerRadiusValue = 12;
           gothCornersEnabled = false;
+          hideOnLastDisplay = false;
           hoverPopouts = false;
+          iconScale = 1;
           id = "default";
-          innerPadding = 4;
+          innerPadding = 2;
           island = true;
+          islandAlongOffset = 0;
           islandCompactThickness = 38;
           islandDashTabs = false;
-          islandFloating = false;
+          islandFloating = true;
+          islandFreeEdgeMargin = 25;
           islandHighContrast = false;
           islandHomeLayout = [
             {
@@ -70,16 +75,31 @@ _: {
             }
           ];
           islandMediaAutoSwitch = true;
+          islandMediaClockVisible = false;
+          islandMediaControls = true;
           islandMediaLyrics = true;
           islandMediaScrollLyrics = true;
           islandNotch = false;
-          islandNotificationPopups = false;
+          islandNotificationPopups = true;
           islandOuterGap = 4;
           islandPalette = "default";
-          islandPlacement = "edge";
+          islandPillShape = false;
+          islandPlacement = "free";
+          islandReserveThickness = 40;
+          islandRouteClipboard = "follow";
+          islandRouteControlCenter = "follow";
+          islandRouteDash = "island";
           islandRouteLauncher = "follow";
+          islandRouteMedia = "island";
+          islandRouteNotificationCenter = "follow";
+          islandRoutePowerMenu = "follow";
+          islandRouteWallpaper = "island";
+          islandRouteWeather = "island";
           islandSatelliteGap = 12;
+          islandSatellitePosition = "edges";
+          islandSatellitesEnabled = false;
           islandSystemOsd = false;
+          islandUseOverlayLayer = true;
           islandWidgetStash = {
             entry = {
               enabled = true;
@@ -136,83 +156,23 @@ _: {
             index = 0;
             sectionId = "center";
           };
-          leftWidgets = [
-            {
-              background = false;
-              enabled = true;
-              id = "launcherButton";
-              launcherLogoColorOverride = "surface";
-              launcherLogoMode = "compositor";
-              launcherLogoSizeOffset = 12;
-            }
-            {
-              enabled = true;
-              id = "systemTray";
-            }
-          ];
+          leftWidgets = [];
           name = "Main Bar";
           noBackground = false;
           openOnOverview = true;
           popupGapsAuto = true;
           popupGapsManual = 4;
           position = 0;
-          rightWidgets = [
-            {
-              enabled = true;
-              id = "sysmon";
-              metrics = [
-                {
-                  device = "cpu";
-                  vals = ["usage"];
-                }
-              ];
-              popout = "processes";
-            }
-            {
-              enabled = true;
-              id = "sysmon";
-              metrics = [
-                {
-                  device = "memory";
-                  percent = false;
-                  vals = ["used"];
-                }
-              ];
-              popout = "processes";
-            }
-            {
-              enabled = true;
-              id = "sysmon";
-              label = "both";
-              metrics = [
-                {
-                  device = "disk";
-                  mount = "/persist";
-                  vals = ["space"];
-                }
-              ];
-              popout = "processes";
-            }
-            {
-              batteryDirection = "vertical";
-              batteryStyle = "icon";
-              enabled = true;
-              id = "battery";
-              showBatteryPercentOnlyOnBattery = true;
-              showBatteryPowerCharging = true;
-              showBatteryTime = true;
-              showBatteryTimeOnlyOnBattery = true;
-            }
-          ];
+          rightWidgets = [];
           screenPreferences = ["all"];
-          showOnLastDisplay = true;
+          showOnLastDisplay = false;
           spacing = 4;
           squareCorners = false;
           transparency = 1;
           visible = true;
           widgetFollowInterfaceStyle = true;
           widgetPadding = 8;
-          widgetStyle = "pills";
+          widgetStyle = "flat";
           widgetTransparency = 1;
         }
         {
@@ -335,7 +295,7 @@ _: {
           id = "bar1793415316606";
           innerPadding = 4;
           leftWidgets = [];
-          maximizeDetection = true;
+          maximizeDetection = false;
           name = "Side Bar";
           noBackground = false;
           openOnOverview = true;
@@ -344,6 +304,7 @@ _: {
           position = 2;
           rightWidgets = [];
           screenPreferences = ["all"];
+          shadowIntensity = 0;
           showOnLastDisplay = true;
           spacing = 4;
           squareCorners = false;
@@ -356,7 +317,6 @@ _: {
           widgetTransparency = 1;
         }
       ];
-      barElevationEnabled = false;
     };
   };
 }

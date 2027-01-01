@@ -8,6 +8,7 @@
       appDrawerSectionViewModes = {apps = "list";};
       avatarRing = "secondary";
       # bar configuration here
+      barElevationEnabled = false;
       batteryNotifyLow = true;
       blurBorderEnabled = true;
       blurBorderOpacity = 0.35;
@@ -29,123 +30,7 @@
       configVersion = 52;
       connectedFrameBarStyleBackups = {};
       controlCenterColumns = 8;
-      controlCenterWidgets = [
-        {
-          enabled = true;
-          h = 1;
-          id = "user";
-          w = 5;
-        }
-        {
-          enabled = true;
-          h = 1;
-          id = "settings";
-          small = true;
-          w = 1;
-        }
-        {
-          enabled = true;
-          h = 1;
-          id = "lock";
-          small = true;
-          w = 1;
-        }
-        {
-          enabled = true;
-          h = 1;
-          id = "power";
-          small = true;
-          w = 1;
-        }
-        {
-          deviceName = "software:DP-1";
-          enabled = true;
-          h = 1;
-          id = "brightnessSlider";
-          w = 4;
-        }
-        {
-          enabled = true;
-          h = 1;
-          id = "volumeSlider";
-          w = 4;
-        }
-        {
-          enabled = true;
-          h = 1;
-          id = "wifi";
-          w = 4;
-        }
-        {
-          enabled = true;
-          h = 1;
-          id = "bluetooth";
-          w = 4;
-        }
-        {
-          enabled = true;
-          h = 1;
-          id = "audioOutput";
-          w = 4;
-        }
-        {
-          enabled = true;
-          h = 1;
-          id = "audioInput";
-          w = 4;
-        }
-        {
-          enabled = true;
-          h = 1;
-          id = "darkMode";
-          w = 2;
-        }
-        {
-          enabled = true;
-          h = 1;
-          id = "nightMode";
-          w = 2;
-        }
-        {
-          enabled = true;
-          h = 1;
-          id = "doNotDisturb";
-          w = 2;
-        }
-        {
-          enabled = true;
-          h = 1;
-          id = "idleInhibitor";
-          w = 2;
-        }
-        {
-          enabled = true;
-          h = 1;
-          id = "battery";
-          w = 4;
-        }
-        {
-          enabled = true;
-          h = 1;
-          id = "diskUsage";
-          mountPath = "/persist";
-          w = 4;
-        }
-        {
-          enabled = true;
-          h = 1;
-          id = "runningApps";
-          small = true;
-          w = 7;
-        }
-        {
-          enabled = true;
-          h = 1;
-          id = "edit";
-          small = true;
-          w = 1;
-        }
-      ];
+      # controlCenterWidgets
       currentThemeCategory = "registry";
       currentThemeName = "custom";
       customThemeFile = "/home/sumelan/.config/dms/themes/catppuccin/theme.json";
@@ -184,77 +69,7 @@
       density = "comfortable";
       displayFontFamily = config.custom.fonts.regular;
       dmsWindowsFloatingSeeded = ["niri"];
-      dockConfigs = [
-        {
-          autoHide = false;
-          borderColor = "surfaceText";
-          borderEnabled = false;
-          borderOpacity = 1;
-          borderThickness = 1;
-          bottomGap = 0;
-          editOnRightClick = false;
-          enabled = false;
-          followInterfaceStyle = true;
-          groupByApp = false;
-          iconSize = 40;
-          id = "dock";
-          indicatorStyle = "circle";
-          isolateDisplays = false;
-          itemSpacing = 4;
-          launcherEnabled = false;
-          launcherLogoBrightness = 0.5;
-          launcherLogoColorOverride = "";
-          launcherLogoContrast = 1;
-          launcherLogoCustomPath = "";
-          launcherLogoMode = "apps";
-          launcherLogoSizeOffset = 0;
-          magnification = false;
-          magnificationExpand = false;
-          magnificationProfile = "parabolic";
-          magnificationScale = 130;
-          margin = 0;
-          maxVisibleApps = 0;
-          maxVisibleRunningApps = 0;
-          middleClickAction = "close";
-          mode = "compact";
-          name = "Dock";
-          openOnOverview = true;
-          order = [];
-          position = 1;
-          restoreSpecialWorkspaceOnClick = false;
-          screenPreferences = ["all"];
-          separatePinnedAndRunningApps = false;
-          showOnFullscreen = false;
-          showOnLastDisplay = true;
-          showOverflowBadge = true;
-          showTrash = false;
-          smartAutoHide = false;
-          spacing = 8;
-          taskbarAlign = "center";
-          transparency = 1;
-          trashCustomCommand = "";
-          trashFileManager = "default";
-          useOverlayLayer = false;
-          widgetExpansion = "popout";
-          widgets = [
-            {
-              enabled = true;
-              id = "dock_launcher";
-              widgetId = "dockLauncher";
-            }
-            {
-              enabled = true;
-              id = "dock_apps";
-              widgetId = "appsDock";
-            }
-            {
-              enabled = true;
-              id = "dock_trash";
-              widgetId = "dockTrash";
-            }
-          ];
-        }
-      ];
+      # dockConfigs
       floatingWindowSyncGlobal = true;
       floatingWindowTitleBars = false;
       focusRingEnabled = true;
@@ -269,7 +84,11 @@
       # gteeter configuration here
       hostSurfaceColor = "default";
       interfaceStyle = "expressive";
-      launcherStyle = "island";
+      launcherStyle = "full";
+      lockBeforeSuspend = true;
+      lockPamExternallyManaged = true;
+      lockScreenFontFamily = config.custom.fonts.regular;
+      lockScreenPowerOffMonitorsOnLock = false;
       # lock configuration here
       mediaExcludePlayers = [
         "helium"

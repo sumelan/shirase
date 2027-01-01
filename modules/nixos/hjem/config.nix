@@ -5,6 +5,8 @@
   functions,
   ...
 }: let
+  inherit (pkgs.lib) mapAttrs;
+  inherit (pkgs.lib.generators) toKeyValue;
   inherit (functions.import) tree;
 
   homeDir = config.hjem.users.sumelan.directory;
@@ -47,9 +49,9 @@ in {
       xdg.config.files = {
         "user-dirs.conf".text = "enabled=False";
         "user-dirs.dirs" = {
-          generator = pkgs.lib.generators.toKeyValue {};
+          generator = toKeyValue {};
           # For some reason, these need to be wrapped with quotes to be valid.
-          value = pkgs.lib.mapAttrs (_: value: ''"${value}"'') xdg-user-dirs;
+          value = mapAttrs (_: value: ''"${value}"'') xdg-user-dirs;
         };
       };
     };

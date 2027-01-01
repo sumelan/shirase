@@ -1,10 +1,6 @@
 {config, ...}: {
   hjem.users.sumelan.rum = {
     programs.dux-shell.settings = {
-      lockBeforeSuspend = true;
-      lockPamExternallyManaged = true;
-      lockScreenFontFamily = config.custom.fonts.regular;
-      lockScreenPowerOffMonitorsOnLock = false;
       lockScreenWidgetInstances = [
         {
           config = {

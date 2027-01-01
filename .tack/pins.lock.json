@@ -19,18 +19,18 @@
     "type": "github",
     "owner": "duxlabs-dev",
     "repo": "dux-shell",
-    "rev": "b1417deaa3d303080c80a9be1f39454df5d152ba",
-    "narHash": "sha256-WnHJKggSf7g5EWo71cI7MNNG6XvjvJ/TEhIuxc3B9QM=",
-    "lastModified": 1798593812,
+    "rev": "6de2fe473165def98de97cdc54f39a4ab8f2f1d9",
+    "narHash": "sha256-hQFo4caMkBmIpxE+Nb4Y3B1iZCGYwbqEG2PL2pN9DGk=",
+    "lastModified": 1798774425,
     "public": true
   },
   "dux-plugin-registry": {
     "type": "github",
     "owner": "duxlabs-dev",
     "repo": "dux-plugin-registry",
-    "rev": "8817834d79cc9e1373569960c4c2ba7790182f0c",
-    "narHash": "sha256-9j4Iom66aqET/Bj2dGcU4wM9tukqC01qXJxsUf4x+xs=",
-    "lastModified": 1798638461,
+    "rev": "f71598d9688854c87120ff7b00697223c7073747",
+    "narHash": "sha256-xfDUxsagapgWwyC83k4HSd34rz7Vl/YOnjS8juEvQ+o=",
+    "lastModified": 1798787314,
     "public": true
   },
   "helium": {
@@ -90,9 +90,9 @@
     "type": "github",
     "owner": "manic-systems",
     "repo": "nib",
-    "rev": "2ac5daefea27ab31eb235512003aceea89569120",
-    "narHash": "sha256-+6BpC8kq2z7wsF7Irm2ayj+glJUi8Mkc5jI4VZ6Zqv0=",
-    "lastModified": 1798684182,
+    "rev": "ff9ea4b36355346de9dcb79230b1b3e6d4da8e7f",
+    "narHash": "sha256-sGDnkh/JjAXDIOkSdQntqQguYUyWejXZvtviqskubug=",
+    "lastModified": 1798752157,
     "public": true
   },
   "niri-nix": {

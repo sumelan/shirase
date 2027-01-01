@@ -150,7 +150,7 @@ in {
         xwayland =
           if cfg.xwayland
           then {
-            path = getExe pkgs.xwayland-satellite-unstable;
+            path = getExe pkgs.xwayland-satellite;
           }
           else {
             off = [];
