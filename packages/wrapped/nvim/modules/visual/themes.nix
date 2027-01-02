@@ -7,7 +7,7 @@ _: {
         enable = true;
         setupOpts = {
           style = "frappe";
-          transparent = true;
+          transparent = false;
         };
       };
     };

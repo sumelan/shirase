@@ -59,6 +59,7 @@ export NIXPKGS_ALLOW_UNFREE := "1"
 [group('EVAL')]
 [doc('Evaluate Nix expression on current host.')]
 @eval:
+    $env.NIX_SHOW_STATS = "1"
     nix eval .#nixosConfigurations.{{ HOSTNAME }}.config.system.build.toplevel --substituters " " --option eval-cache false --raw --read-only
 
 [group('EVAL')]

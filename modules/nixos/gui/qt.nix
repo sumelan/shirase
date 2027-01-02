@@ -2,7 +2,9 @@
   config,
   pkgs,
   ...
-}: {
+}: let
+  inherit (pkgs.lib.generators) toINI;
+in {
   # use gtk theme on qt apps
   qt = {
     enable = true;
@@ -44,7 +46,7 @@
     in {
       "Kvantum/Catppuccin-Frappe-Pink".source = "${catppuccin-kvantum}/themes/catppuccin-frappe-pink";
       "Kvantum/kvantum.kvconfig" = {
-        generator = pkgs.lib.generators.toINI {};
+        generator = toINI {};
         value = {
           General.theme = "Catppuccin-Frappe-Pink";
         };
@@ -56,11 +58,11 @@
       '';
 
       "qt5ct/qt5ct.conf" = {
-        generator = pkgs.lib.generators.toINI {};
+        generator = toINI {};
         value = qtConf;
       };
       "qt6ct/qt6ct.conf" = {
-        generator = pkgs.lib.generators.toINI {};
+        generator = toINI {};
         value = qtConf;
       };
     };

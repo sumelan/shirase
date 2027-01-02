@@ -27,10 +27,6 @@ hjem = "hjem"
 [inputs.nixpkgs]
 url = "gh:nixos/nixpkgs/nixos-unstable"
 
-[inputs.my-secrets]
-url = "private:my-secrets"
-type = "fetch"
-
 [inputs.kobodl]
 url = "gh:sumelan/kobo-book-downloader/jp"
 
@@ -71,7 +67,11 @@ url = "gh:rockorager/monstar"
 url = "gh:frost-1256/sweet-ime"
 
 [inputs.nib]
-url = "github:manic-systems/nib"
+url = "gh:manic-systems/nib"
+
+[inputs.my-secrets]
+url = "private:my-secrets"
+type = "fetch"
 
 [inputs.nu-autocomplete]
 url = "gh:yutkat/nu-autocomplete"
