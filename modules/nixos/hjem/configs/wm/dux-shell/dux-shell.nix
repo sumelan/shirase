@@ -30,19 +30,19 @@ in {
           };
       in {
         "Mod+Space" = {
-          _props.hotkey-overlay-title = duxKey "Application: Open Launcher";
-          spawn = ["dms" "ipc" "call" "launcher" "toggle"];
+          _props.hotkey-overlay-title = duxKey "Application: Toggle Spotlight Bar";
+          spawn = ["dms" "ipc" "call" "spotlight-bar" "toggle"];
         };
         "Mod+S" = {
-          _props.hotkey-overlay-title = duxKey "Scratchpad: Toggle";
+          _props.hotkey-overlay-title = duxKey "Utility: Toggle Scratchpad";
           spawn = ["dms" "ipc" "call" "scratchpad" "toggle" ""];
         };
         "Mod+Shift+S" = {
-          _props.hotkey-overlay-title = duxKey "Scratchpad: Move Window";
+          _props.hotkey-overlay-title = duxKey "Utility: Move Window to Scratchpad";
           spawn = ["dms" "ipc" "call" "scratchpad" "move" ""];
         };
         "Mod+Ctrl+S" = {
-          _props.hotkey-overlay-title = duxKey "Scratchpad: Restore Window";
+          _props.hotkey-overlay-title = duxKey "Utility: Restore Window from Scratchpad";
           spawn = ["dms" "ipc" "call" "scratchpad" "restore"];
         };
         "Mod+Y" = {
@@ -65,6 +65,10 @@ in {
           _props.hotkey-overlay-title = duxKey "Island: Toggle Home";
           spawn = ["dms" "ipc" "call" "island" "toggle" "home"];
         };
+        "Mod+Period" = {
+          _props.hotkey-overlay-title = duxKey "Island: Toggle Control Center";
+          spawn = ["dms" "ipc" "call" "island" "toggle" "control-center"];
+        };
         "Mod+X" = {
           _props.hotkey-overlay-title = duxKey "System: Open Powermenu";
           spawn = ["dms" "ipc" "call" "powermenu" "toggle"];
@@ -72,10 +76,6 @@ in {
         "Mod+Comma" = {
           _props.hotkey-overlay-title = duxKey "System: Open settings";
           spawn = ["dms" "ipc" "call" "settings" "toggle"];
-        };
-        "Mod+Period" = {
-          _props.hotkey-overlay-title = duxKey "Island: Toggle Control Center";
-          spawn = ["dms" "ipc" "call" "island" "toggle" "control-center"];
         };
 
         "Print" = {spawn = ["dms" "screenshot" "region"];};

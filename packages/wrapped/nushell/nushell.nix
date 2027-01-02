@@ -89,7 +89,7 @@
       '';
   in
     pkgs.writeText "nu-config" (
-      cfg + apps + aliases + auto-complete + extraRawConfig
+      cfg + apps + auto-complete + aliases + extraRawConfig
     );
 
   nuEnvConfig = let
