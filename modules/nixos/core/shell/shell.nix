@@ -9,8 +9,8 @@
     (self.packages.${pkgs.stdenv.hostPlatform.system})
     comview
     ns
+    nushell
     starship
-    yt-dlp
     ;
 
   bat = pkgs.symlinkJoin {
@@ -53,7 +53,7 @@
       pathsToLink = ["/bin"];
       paths = attrValues {
         inherit (pkgs) hyperfine;
-        inherit comview;
+        inherit comview nushell;
       };
     };
   in
@@ -132,7 +132,6 @@ in {
         ns
         ripgrep
         starship
-        yt-dlp
         ;
     };
 

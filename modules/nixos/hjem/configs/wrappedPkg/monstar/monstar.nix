@@ -1,27 +1,20 @@
 {
-  self,
   inputs,
   pkgs,
+  customLib,
   functions,
-  extraConfig ? {},
-  extraRuntimeInputs ? [],
+  ...
 }: let
-  inherit
-    (pkgs.lib)
-    recursiveUpdate
-    mapAttrsToList
-    concatStringsSep
-    ;
+  inherit (pkgs.lib) mapAttrsToList concatStringsSep;
   inherit (functions.print) wrappedConfig;
-  inherit (self.packages.${pkgs.stdenv.hostPlatform.system}) nushell;
+  inherit (customLib.niri) hotkey;
 
   pkg = inputs.monstar.packages.${pkgs.stdenv.hostPlatform.system}.default;
 
   monstarConfig = let
     cfg = import ./_config.nix {};
     binds = import ./_binds.nix {};
-
-    configLines = mapAttrsToList (k: v: "${k} = ${toString v}") (recursiveUpdate cfg extraConfig);
+    configLines = mapAttrsToList (k: v: "${k} = ${toString v}") cfg;
     bindsLines = mapAttrsToList (k: v: "keybind = ${k}=${v}") binds;
   in
     pkgs.writeText "monstar-wrapped-config" (concatStringsSep "\n" (configLines ++ bindsLines));
@@ -30,22 +23,12 @@
     pkgs.nerd-fonts._0xproto
   ];
 
-  runtimeEnv = pkgs.buildEnv {
-    name = "monstar-runtime-env";
-    pathsToLink = ["/bin"];
-    paths =
-      [
-        nushell
-      ]
-      ++ extraRuntimeInputs;
-  };
-
   printPkg = wrappedConfig monstarConfig {
     name = "monstar-print-config";
     lang = "ini";
   };
-in
-  pkgs.symlinkJoin {
+
+  monstar = pkgs.symlinkJoin {
     name = "monstar";
     paths = [pkg];
     nativeBuildInputs = [pkgs.makeWrapper];
@@ -54,11 +37,42 @@ in
 
       wrapProgram $out/bin/monstar \
         --add-flags "--config ${monstarConfig}" \
-        --prefix PATH : ${runtimeEnv}/bin \
         --set FONTCONFIG_FILE ${pkgs.makeFontsConf {inherit fontDirectories;}}
     '';
     meta = {
       mainProgram = "monstar";
       description = "Wrapped Monstar package with helper scripts to print the config";
     };
-  }
+  };
+in {
+  hjem.users.sumelan = {
+    packages = [monstar];
+
+    xdg.mime-apps.default-applications = {
+      "x-scheme-handler/terminal" = "dev.rockorager.monstar.desktop";
+    };
+  };
+
+  environment.sessionVariables = {
+    TERMINAL = "monstar";
+  };
+
+  # fix opening terminal for nautilus by using xdg-terminal-exec spec
+  xdg.terminal-exec = {
+    enable = true;
+    settings = {
+      default = ["dev.rockorager.monstar.desktop"];
+    };
+  };
+
+  custom.wayland.windowManager.niri.extraBinds = {
+    "Mod+Return" = {
+      _props.hotkey-overlay-title = hotkey {
+        color = "#f4b8e4";
+        name = "  Monstar";
+        desc = "Terminal Emulator";
+      };
+      spawn = ["monstar"];
+    };
+  };
+}

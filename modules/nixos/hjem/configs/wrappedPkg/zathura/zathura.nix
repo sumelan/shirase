@@ -1,15 +1,14 @@
 {
   pkgs,
   functions,
-  extraConfig ? {},
-  extraMappingConfig ? {},
+  ...
 }: let
   inherit
     (pkgs.lib)
+    genAttrs
     isBool
     concatStringsSep
     mapAttrsToList
-    recursiveUpdate
     ;
   inherit (functions.print) wrappedConfig;
 
@@ -34,8 +33,8 @@
       destination = "/zathurarc";
       text = ''
         ${concatStringsSep "\n" (
-          mapAttrsToList formatLine (recursiveUpdate cfg extraConfig)
-          ++ mapAttrsToList formatMapLine (recursiveUpdate mapping extraMappingConfig)
+          mapAttrsToList formatLine cfg
+          ++ mapAttrsToList formatMapLine mapping
         )}
       '';
     };
@@ -44,8 +43,8 @@
     name = "zathura-print-config";
     lang = "ini";
   };
-in
-  pkgs.symlinkJoin {
+
+  zathura = pkgs.symlinkJoin {
     name = "zathura";
     paths = [pkgs.zathura];
     nativeBuildInputs = [pkgs.makeWrapper];
@@ -59,4 +58,16 @@ in
       mainProgram = "zathura";
       description = "Wrapped zathura package with helper scripts to print the config";
     };
-  }
+  };
+in {
+  hjem.users.sumelan = {
+    packages = [zathura];
+
+    xdg.mime-apps.removed-associations = genAttrs [
+      "image/jpeg"
+      "image/gif"
+      "image/webp"
+      "image/png"
+    ] (_: "org.pwmt.zathura-pdf-mupdf.desktop");
+  };
+}

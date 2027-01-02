@@ -48,28 +48,21 @@ in
     system: let
       pkgs = nixpkgsFor.${system};
       functions = import ../lib/functions/functions.nix {inherit pkgs;};
-
-      nvimPkg = pkg:
-        pkgs.callPackage ../packages/nvim/${pkg}.nix;
       selfPkg = pkg:
         pkgs.callPackage ../packages/self/${pkg}.nix;
+      nvimPkg = pkg:
+        pkgs.callPackage ../packages/wrapped/nvim/${pkg}.nix;
       wrappedPkg = pkg:
         pkgs.callPackage ../packages/wrapped/${pkg}/${pkg}.nix;
     in {
-      nvim = nvimPkg "nvf" {inherit inputs pkgs functions;};
-
       comview = selfPkg "comview" {inherit pkgs;};
       ns = selfPkg "ns" {inherit pkgs;};
       qobine = selfPkg "qobine" {inherit pkgs;};
 
+      nvim = nvimPkg "nvf" {inherit inputs pkgs functions;};
       broot = wrappedPkg "broot" {inherit pkgs functions;};
-      btop = wrappedPkg "btop" {inherit pkgs functions;};
       helix = wrappedPkg "helix" {inherit inputs pkgs functions;};
-      monstar = wrappedPkg "monstar" {inherit self inputs pkgs functions;};
       nushell = wrappedPkg "nushell" {inherit self inputs pkgs functions;};
-      pqiv = wrappedPkg "pqiv" {inherit pkgs functions;};
       starship = wrappedPkg "starship" {inherit pkgs functions;};
-      yt-dlp = wrappedPkg "yt-dlp" {inherit pkgs functions;};
-      zathura = wrappedPkg "zathura" {inherit pkgs functions;};
     }
   )

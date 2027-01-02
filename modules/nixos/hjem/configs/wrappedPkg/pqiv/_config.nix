@@ -1,10 +1,4 @@
-{
-  pkgs,
-  extraOptions,
-  extraActions,
-  extraKeybindings,
-  extraRawConfig,
-}:
+{pkgs}:
 pkgs.writeTextFile {
   name = "pqivrc";
   destination = "/pqivrc"; # pqiv expects a directory
@@ -15,14 +9,12 @@ pkgs.writeTextFile {
     hide-info-box = 1
     max-depth = 1
     window-position = off
-    ${extraOptions}
 
     [actions]
     # hide cursor after 1 second inactivity
     set_cursor_auto_hide(1)
     # maintain window size
     toggle_scale_mode(5)
-    ${extraActions}
 
     [keybindings]
     t { montage_mode_enter() }
@@ -34,11 +26,9 @@ pkgs.writeTextFile {
     <Right> { goto_file_relative(1) }
     <Up> { nop() }
     <Down> { nop() }
-    ${extraKeybindings}
 
     @MONTAGE {
       t { montage_mode_return_cancel() }
     }
-    ${extraRawConfig}
   '';
 }

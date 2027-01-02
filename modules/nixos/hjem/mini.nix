@@ -1,5 +1,5 @@
 _: {
   imports = [
-    ./configs/wrappedPkg/btop.nix
+    ./configs/wrappedPkg/btop/btop.nix
   ];
 }

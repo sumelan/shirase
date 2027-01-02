@@ -154,7 +154,7 @@
   };
 in
   pkgs.symlinkJoin {
-    name = "nu";
+    name = "nushell";
     paths = [pkgs.nushell];
     nativeBuildInputs = [pkgs.makeWrapper];
     postBuild = ''

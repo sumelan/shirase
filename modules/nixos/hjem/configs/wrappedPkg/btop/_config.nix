@@ -1,4 +1,9 @@
-_: {
+{
+  pkgs,
+  disks,
+}: let
+  inherit (pkgs.lib) concatStringsSep;
+in {
   color_theme = "catppuccin-frappe";
   theme_background = false;
   cpu_single_graph = true;
@@ -12,4 +17,13 @@ _: {
   zfs_arc_cached = true;
   shown_boxes = "cpu mem net proc gpu0";
   gpu_mirror_graph = false;
+
+  disks_filter = concatStringsSep " " (
+    [
+      "/boot"
+      "/cache"
+      "/persist"
+    ]
+    ++ disks
+  );
 }

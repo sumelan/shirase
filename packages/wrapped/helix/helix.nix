@@ -58,7 +58,7 @@
   };
 in
   pkgs.symlinkJoin {
-    name = "hx";
+    name = "helix";
     paths = [pkgs.helix];
     nativeBuildInputs = [pkgs.makeWrapper];
     postBuild = ''

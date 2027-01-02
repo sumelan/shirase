@@ -1,8 +1,7 @@
 {
   pkgs,
   functions,
-  extraConfig ? {},
-  extraRuntimeInputs ? [],
+  ...
 }: let
   inherit
     (builtins)
@@ -17,7 +16,6 @@
     toList
     remove
     concatStringsSep
-    recursiveUpdate
     ;
   inherit (functions.print) wrappedConfig;
 
@@ -49,26 +47,24 @@
   in
     pkgs.writeTextFile {
       name = "yt-dlp.conf";
-      text = toYtdlpConf (recursiveUpdate cfg extraConfig);
+      text = toYtdlpConf cfg;
     };
 
   runtimeEnv = pkgs.buildEnv {
     name = "ytdlp-runtime-env";
     pathsToLink = ["/bin"];
-    paths =
-      attrValues {
-        inherit (pkgs) ffmpeg;
-        mutagen = pkgs.python313.withPackages (ps: [ps.mutagen]);
-      }
-      ++ extraRuntimeInputs;
+    paths = attrValues {
+      inherit (pkgs) ffmpeg;
+      mutagen = pkgs.python313.withPackages (ps: [ps.mutagen]);
+    };
   };
 
   printPkg = wrappedConfig ytdlpConfig {
     name = "yt-dlp-print-config";
     lang = "ini";
   };
-in
-  pkgs.symlinkJoin {
+
+  yt-dlp = pkgs.symlinkJoin {
     name = "yt-dlp";
     paths = [pkgs.yt-dlp];
     nativeBuildInputs = [pkgs.makeWrapper];
@@ -85,4 +81,7 @@ in
       mainProgram = "yt-dlp";
       description = "Wrapped yt-dlp package with helper scripts to print the config";
     };
-  }
+  };
+in {
+  environment.systemPackages = [yt-dlp];
+}
