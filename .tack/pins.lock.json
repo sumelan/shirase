@@ -20,18 +20,18 @@
     "type": "github",
     "owner": "duxlabs-dev",
     "repo": "dux-shell",
-    "rev": "6de2fe473165def98de97cdc54f39a4ab8f2f1d9",
-    "narHash": "sha256-hQFo4caMkBmIpxE+Nb4Y3B1iZCGYwbqEG2PL2pN9DGk=",
-    "lastModified": 1798774425,
+    "rev": "f836ddb33a426cd51c1701eefec9f38ae0392753",
+    "narHash": "sha256-7DsenKdiy+SlkH3iK84M2Y2sJossPeGHKcpYn1bKug0=",
+    "lastModified": 1798855499,
     "public": true
   },
   "dux-plugin-registry": {
     "type": "github",
     "owner": "duxlabs-dev",
     "repo": "dux-plugin-registry",
-    "rev": "f71598d9688854c87120ff7b00697223c7073747",
-    "narHash": "sha256-xfDUxsagapgWwyC83k4HSd34rz7Vl/YOnjS8juEvQ+o=",
-    "lastModified": 1798787314,
+    "rev": "c105ab70479f86a083d6c4236d51a25d3c84a2c7",
+    "narHash": "sha256-igXzcL3LGRiSuQgkukU9mtLCFj3ZAzxHVG1TyY3ZTe8=",
+    "lastModified": 1798858370,
     "public": true
   },
   "helium": {
@@ -100,9 +100,9 @@
     "type": "git",
     "url": "https://codeberg.org/BANanaD3V/niri-nix",
     "ref": "HEAD",
-    "rev": "d118ea304fe4beb8e05765103d2f9ba33d2116b1",
-    "narHash": "sha256-4JNTeWNYSxg7GHWCiPCZmdV4fw76Z2l+wdiuK0douDs=",
-    "lastModified": 1798675750
+    "rev": "86f9fa37ef4831202936dd3d9208b4f8847e9357",
+    "narHash": "sha256-Eu2kV1iZ9Dxi6LJeb8MhGxDUdOcF/qgH0ap/9H/qpZM=",
+    "lastModified": 1798848179
   },
   "nix-index-database": {
     "type": "github",
@@ -126,9 +126,9 @@
     "type": "github",
     "owner": "nixos",
     "repo": "nixpkgs",
-    "rev": "0a961f2ba865a8881a7689536f72d7a37a9b0c9b",
-    "narHash": "sha256-cFFBlN1oB3vUYCTO5xXnLITRXejvLt/Nu7qx63hJFRs=",
-    "lastModified": 1798585937,
+    "rev": "11059ad89cac3bcc4be50a035eeceb52e0545eec",
+    "narHash": "sha256-TbqgSnCgbXo0j6r/7eFWSHj5cYQFL4CGfG7kNivfRgU=",
+    "lastModified": 1798707818,
     "public": true
   },
   "nu-autocomplete": {
@@ -148,9 +148,9 @@
     "type": "github",
     "owner": "notashelf",
     "repo": "nvf",
-    "rev": "9eaf345dcd2cea0cdc7d56112d145e84427e7ac6",
-    "narHash": "sha256-ymuXf17TIk0b+JUAj6qxiD42R4ledBO60tS54ZoxWz8=",
-    "lastModified": 1798392053,
+    "rev": "8b22f576345283db36c0864735038b2e81758165",
+    "narHash": "sha256-uOryLJcofdD53mFxRMh9RKOFbktR/vBixP8FqzqJ5+o=",
+    "lastModified": 1798809412,
     "public": true
   },
   "preservation": {
@@ -165,9 +165,9 @@
     "type": "github",
     "owner": "frost-1256",
     "repo": "sweet-ime",
-    "rev": "b6a410b656ffa478351b89fa655f43a5f0185e44",
-    "narHash": "sha256-1wo4C41kHu6C+aOK9O7+VTOanqhvCrBrQD446BxZYhI=",
-    "lastModified": 1798215225,
+    "rev": "ab96b51bafafed41efee2a93241e507a25022c13",
+    "narHash": "sha256-R5qr8uE4obCvab7s2fcm1Y49MKkfEj4XJrXjzJGB1QA=",
+    "lastModified": 1798872604,
     "public": true
   }
 }
